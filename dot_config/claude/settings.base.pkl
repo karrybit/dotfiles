@@ -1,10 +1,13 @@
-// Claude Code settings shared by all local profiles.
-// Keep company-specific providers, plugin marketplaces, and credentials in
-// $XDG_CONFIG_HOME/claude/settings.work.pkl instead.
+// Claude Code settings for all local profiles. Differences between profiles
+// that belong in this repository branch on `profile` below, because
+// $XDG_CONFIG_HOME/claude/settings.<profile>.pkl is outside git. Keep
+// company-specific providers, plugin marketplaces, and credentials in that
+// file instead.
 
 // The Claude config directory is resolved by generate_claude_settings and
 // passed in, so this file and the generated settings.json agree on one rule.
 local herdrClaudeConfigDir = read("prop:claudeConfigDir")
+local profile = read("prop:profile")
 
 settings: Dynamic = new Dynamic {
   env {
@@ -160,6 +163,9 @@ settings: Dynamic = new Dynamic {
     ["pstack@cursor-plugins"] = true
     ["visual-explainer@visual-explainer-marketplace"] = true
     ["kstack@karrybit"] = true
+    when (profile == "work") {
+      ["datadog@claude-plugins-official"] = true
+    }
   }
   extraKnownMarketplaces {
     ["yomiyasu"] {

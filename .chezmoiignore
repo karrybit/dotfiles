@@ -49,6 +49,8 @@ docs
 .config/kache
 .config/terminal-browser
 .local/state/terminal-browser
+.ddviz
+.config/zsh/zshenv.d/20_tool_pup.zsh
 {{ end -}}
 
 # macOS-only configuration
