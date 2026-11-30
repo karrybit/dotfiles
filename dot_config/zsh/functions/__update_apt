@@ -1,0 +1,6 @@
+if [[ "${OSTYPE}" != linux* ]]; then
+    return 0
+fi
+
+sudo apt-get update || return
+sudo apt-get upgrade -y
