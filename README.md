@@ -8,7 +8,9 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
   dependencies (openjdk, libpq, zsh-abbr), tools missing from or built
   from source in the aqua registry (eza on macOS, where aqua builds it with
   cargo), and gh on macOS, which the Claude desktop app runs from the home
-  directory without `AQUA_GLOBAL_CONFIG`
+  directory without `AQUA_GLOBAL_CONFIG`; the `work` profile also takes
+  `session-manager-plugin` as a cask, since the cask pins the installer's
+  sha256 while the aqua registry entry has no checksum asset
 - **Profiles**: `work` and `private_minipc` are development machines.
   `private_neo` is a thin client for terminal work (shell, git/GitHub, editing,
   Codex), so it gets no language toolchains, JDK, or IDE, and its Rust
