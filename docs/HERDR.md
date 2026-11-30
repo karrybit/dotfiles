@@ -1,7 +1,8 @@
 # herdr Usage
 
-> The package is declared in every profile's
-> `dot_config/aquaproj-aqua/literal_<profile>/aqua.yaml`.
+> On macOS the package is declared in each profile's
+> `dot_config/aquaproj-aqua/literal_<profile>/aqua.yaml`; on Linux it comes
+> from herdr's install script (see the README's Linux setup).
 > Configuration is `~/.config/herdr/config.toml`, chezmoi-managed from
 > `dot_config/herdr/config.toml`. Everything else under `~/.config/herdr/`
 > (`session.json`, `sessions/`, `plugins/`, logs, sockets) is runtime state.

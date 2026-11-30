@@ -14,14 +14,19 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
   Codex), so it gets no language toolchains, JDK, or IDE, and its Rust
   scripts and `.config/rust` are excluded in `.chezmoiignore` so nothing
   compiles there
-  Profiles differ only in which tools they include; a given tool is installed
-  the same way on every profile that has it. The platform exceptions are
-  eza, which aqua can only build from source on macOS, and gh, which the
-  Claude desktop app on macOS cannot reach through aqua, so macOS profiles
-  use Homebrew for both and Linux uses aqua. Rust-built tools aqua has no binary for
-  (`dot_config/rust/package`) are installed with `cargo install`, never via
-  the Brewfile
-- **aqua** manages CLI and development tools on every profile
+  The macOS profiles differ only in which tools they include; a given tool
+  is installed the same way on each. The exceptions are eza, which aqua can
+  only build from source on macOS, and gh, which the Claude desktop app on
+  macOS cannot reach through aqua, so both come from Homebrew. Rust-built
+  tools aqua has no binary for (`dot_config/rust/package`) are installed
+  with `cargo install`, never via the Brewfile
+- **Linux** (`private_minipc`) uses neither Homebrew nor aqua. It gets the
+  same CLI tools, minus macOS-only ones, from the lists in
+  `.chezmoidata/packages.yaml`: Ubuntu's apt, vendor apt repositories (gh,
+  terraform, qsv, glow), `go install` and `cargo install` for tools
+  Ubuntu lacks or ships too old. Tools with none of these are one-time
+  steps in the Linux setup below. Versions are not pinned
+- **aqua** manages CLI and development tools on the macOS profiles
   (`dot_config/aquaproj-aqua/literal_<profile>/aqua.yaml`, checksum-verified;
   `literal_` keeps chezmoi from reading `private_neo` as the `private_` attribute).
   A tool missing from the standard registry goes in the profile's
@@ -124,32 +129,33 @@ On first launch, Neovim will automatically install plugins via lazy.nvim.
 
 #### Linux (`private_minipc`)
 
-No Homebrew. Install the apt packages and aqua with
-[aqua-installer](https://aquaproj.github.io/docs/products/aqua-installer)
-first, so the `run_onchange_` scripts can install the aqua-managed tools and
-Python during the first apply. `build-essential` provides the C linker that
-`cargo install` needs, and `bubblewrap` and `socat` are what the Claude Code
-sandbox requires on Linux.
+Ubuntu 24.04 (noble) on amd64. The first `chezmoi apply` runs
+`run_onchange_01_linux_packages.sh.tmpl`, which adds the vendor apt
+repositories, installs the apt packages, and runs `go install` and
+`cargo install` from `.chezmoidata/packages.yaml`; it asks for the sudo
+password. uv comes first because the Python script runs during that apply
+and does nothing when uv is missing.
+
+The script stops when a vendor's signing key does not have the fingerprints
+listed there. After a vendor rotates its key, update `fingerprints` from the
+vendor's documentation and run `chezmoi apply` again.
 
 ```sh
 # 0. Install the apt prerequisites and make zsh the login shell
 sudo apt update
-sudo apt install -y zsh git curl build-essential bubblewrap socat
+sudo apt install -y zsh git curl gpg
 chsh -s "$(command -v zsh)"
 ```
 
 ```sh
-# 1. Install aqua (check the installer's current version and checksum in its docs)
-curl -sSfL -O https://raw.githubusercontent.com/aquaproj/aqua-installer/v4.0.5/aqua-installer
-echo "451028d56959cc738564885b1dbebc2691ea038ffde04e2472e4d486a3591146  aqua-installer" | sha256sum -c -
-chmod +x aqua-installer
-./aqua-installer
+# 1. Install uv and chezmoi into ~/.local/bin
+curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh
+sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin
+export PATH="$HOME/.local/bin:$PATH"
 ```
 
 ```sh
-# 2. Install chezmoi, review what the first apply would overwrite, then apply
-sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin
-export PATH="$HOME/.local/bin:$PATH"
+# 2. Review what the first apply would overwrite, then apply
 chezmoi init karrybit/dotfiles
 # When prompted, enter: private_minipc
 chezmoi apply --dry-run --verbose
@@ -157,23 +163,47 @@ chezmoi apply
 ```
 
 ```sh
-# 3. Log in with zsh, install Claude Code, and authenticate GitHub
+# 3. Install the tools with no apt package, Go module, or crate
 exec zsh -l
-curl -fsSL https://claude.ai/install.sh | bash
+# Neovim: Ubuntu's 0.9 cannot run this configuration, which needs 0.11
+curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
+sudo rm -rf /opt/nvim-linux-x86_64
+sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz
+sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
+# herdr
+curl -fsSL https://herdr.dev/install.sh | sh
+# Trivy (replace <version> with the latest release tag)
+curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin <version>
+# AWS CLI
+curl -fsSL https://awscli.amazonaws.com/v2/install.sh | bash
+```
+
+```sh
+# 4. Authenticate GitHub, then install Granted and TFLint with their checksums checked
 gh auth login   # decline its Git credential setup
 chezmoi apply   # now that gh is on PATH, adds gh as the GitHub credential helper
+(cd "$(mktemp -d)" &&
+  gh release download -R fwdcloudsec/granted -p 'granted_*_linux_x86_64.tar.gz' -p checksums.txt &&
+  sha256sum --ignore-missing -c checksums.txt &&
+  sudo tar -C /usr/local/bin -xzf granted_*_linux_x86_64.tar.gz granted assumego assume)
+curl -sSLO https://github.com/terraform-linters/tflint/releases/latest/download/tflint_linux_amd64.zip
+curl -sSLO https://github.com/terraform-linters/tflint/releases/latest/download/checksums.txt
+gh attestation verify checksums.txt -R terraform-linters/tflint
+sha256sum --ignore-missing -c checksums.txt
+unzip tflint_linux_amd64.zip
+sudo install -c -v tflint /usr/local/bin/
 ```
+
+To update the tools from steps 3 and 4, run the same commands again (`uv self update`
+for uv, `chezmoi upgrade` for chezmoi). `upup` upgrades the apt packages.
 
 The Git config adds gh as the credential helper for `github.com` and
 `gist.github.com` when `gh` is on PATH at apply time, so `gh auth setup-git`
 is not needed; it would rewrite the helper and leave a difference that makes
-`upup` stop. The helper calls the gh binary that `aqua which gh` resolves at
-apply time, by absolute path, because tools such as Homebrew run Git with a
-PATH that lacks aqua and its proxy. When that path changes, as with an aqua
-version bump, the next `chezmoi apply` writes the new one.
-
-Claude Code comes from its native installer, as on macOS, and Codex from aqua,
-as on `private_neo`.
+`upup` stop. The helper calls gh by absolute path, because tools such as
+Homebrew run Git with a PATH that lacks aqua and its proxy. On macOS that path
+is the one `aqua which gh` resolves at apply time, so when it changes, as with
+an aqua version bump, the next `chezmoi apply` writes the new one.
 
 On first launch, Neovim will automatically install plugins via lazy.nvim.
 
@@ -212,7 +242,7 @@ failing step. It removes:
 | Tool | Removed |
 |------|---------|
 | Homebrew (macOS) | unused dependencies, all cached downloads and old versions |
-| aqua | packages unused for `AQUA_VACUUM_DAYS` days (default 60), shims and registry versions that neither the global config nor any `aqua.yaml` under the ghq root uses, the registry cache |
+| aqua (macOS) | packages unused for `AQUA_VACUUM_DAYS` days (default 60), shims and registry versions that neither the global config nor any `aqua.yaml` under the ghq root uses, the registry cache |
 | Go | build, module, test, and fuzz caches, and the gopls cache |
 | Cargo | `$CARGO_HOME/registry` and `$CARGO_HOME/git` |
 | uv | the whole cache |
@@ -326,10 +356,11 @@ These run automatically during `chezmoi apply` when their tracked content change
 
 | Script | Trigger | Action |
 |--------|---------|--------|
-| `run_onchange_00_aqua.sh.tmpl` | The profile's `aquaproj-aqua/<profile>/` changed | `aqua install` for the profile's global config |
+| `run_onchange_00_aqua.sh.tmpl` | macOS only: the profile's `aquaproj-aqua/<profile>/` changed | `aqua install` for the profile's global config |
 | `run_onchange_00_rustup.sh` | First apply | Install rustup into `$CARGO_HOME` and set the stable toolchain as default (its default profile includes clippy and rustfmt), and add the `llvm-tools-preview` component that cargo-llvm-cov needs |
+| `run_onchange_01_linux_packages.sh.tmpl` | Linux only: `packages.linux` in `.chezmoidata/packages.yaml` changed | Add the vendor apt repositories after checking each signing key's fingerprints, pin each repository to the packages its `only` lists, `apt-get install` the apt packages, link `bat` and `fd` to Ubuntu's `batcat` and `fdfind`, then `go install` and `cargo install` the listed tools |
 | `run_onchange_02_cargo_packages.sh.tmpl` | `rust/package` changed | `cargo install` for packages not managed elsewhere |
-| `run_onchange_03_claude_settings.sh.tmpl` | Claude settings pkl files changed | Regenerate `~/.config/claude/settings.json` |
+| `run_onchange_03_claude_settings.sh.tmpl` | macOS only: Claude settings pkl files changed | Regenerate `~/.config/claude/settings.json` |
 | `run_onchange_04_prune-skills.sh.tmpl` | Skills directly under `dot_config/claude/skills/` changed | Remove skills deployed directly under `~/.config/claude/skills/` whose source entry is gone (chezmoi leaves such targets in place) |
 | `run_onchange_07_uv_python.sh.tmpl` | `uv/.python-version` changed | `uv python install` for the pinned version, linking `python`/`python3` |
 ---

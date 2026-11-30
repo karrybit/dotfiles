@@ -1,0 +1,83 @@
+packages:
+  linux:
+    # Vendor apt repositories. apt reads a .gpg keyring as binary and an .asc
+    # one as ASCII-armored, so each key is stored in the format it is served in.
+    # fingerprints are the key's primary keys; a download with any other set
+    # stops the install. only pins the repository to those packages, so it
+    # cannot replace any other package.
+    aptRepos:
+      - name: github-cli
+        key: https://cli.github.com/packages/githubcli-archive-keyring.gpg
+        keyring: githubcli-archive-keyring.gpg
+        fingerprints:
+          - 2C6106201985B60E6C7AC87323F3D4EA75716059
+          - 7F38BBB59D064DBCB3D84D725612B36462313325
+        source: https://cli.github.com/packages stable main
+        only:
+          - gh
+      - name: hashicorp
+        key: https://apt.releases.hashicorp.com/gpg
+        keyring: hashicorp-archive-keyring.asc
+        fingerprints:
+          - D55C0D1AC78A8D8126CB631CFC9CA96ACA026560
+        source: https://apt.releases.hashicorp.com noble main
+        only:
+          - terraform
+      - name: qsv
+        key: https://dathere.github.io/qsv-deb-releases/qsv-deb.gpg
+        keyring: qsv-deb.asc
+        fingerprints:
+          - 79C29A14136A9E16108300A950ED169C9EE49BB9
+        source: https://dathere.github.io/qsv-deb-releases ./
+        only:
+          - qsv
+      - name: charm
+        key: https://repo.charm.sh/apt/gpg.key
+        keyring: charm.asc
+        fingerprints:
+          - ED927B38BE981E53CA09153D03BBF595D4DFD35C
+        source: https://repo.charm.sh/apt/ * *
+        only:
+          - glow
+    apt:
+      - bat
+      - build-essential
+      - curl
+      - eza
+      - fd-find
+      - fzf
+      - gh
+      - git
+      - git-delta
+      - glow
+      - golang-go
+      - gping
+      - hyperfine
+      - jq
+      - nodejs
+      - npm
+      - qsv
+      - ripgrep
+      - shellcheck
+      - terraform
+      - tmux
+      - tree
+      - unzip
+      - wget
+      - xclip
+      - zsh
+    # Ubuntu's packages are too old or missing.
+    go:
+      - github.com/go-delve/delve/cmd/dlv
+      - github.com/go-task/task/v3/cmd/task
+      - github.com/jesseduffield/lazygit
+      - github.com/mikefarah/yq/v4
+      - github.com/rhysd/actionlint/cmd/actionlint
+      - github.com/rs/curlie
+      - github.com/x-motemen/ghq
+      - golang.org/x/tools/gopls
+    cargo:
+      - du-dust
+      - jwt-cli
+      - starship
+      - tree-sitter-cli

@@ -53,8 +53,13 @@ docs
 
 # macOS-only configuration
 {{ if eq .chezmoi.os "linux" -}}
+# Linux takes its tools from apt and does not run Claude Code.
 .config/karabiner
 .config/homebrew
+.config/aquaproj-aqua
+.config/zsh/zshenv.d/20_tool_aqua.zsh
+00_aqua.sh
+03_claude_settings.sh
 {{ end -}}
 
 # private_neo is a thin client: no Rust toolchain, no source builds

@@ -3,10 +3,13 @@
 # hash: {{ include "dot_config/uv/dot_python-version" | sha256sum }}
 set -e
 
+{{ if eq .chezmoi.os "darwin" -}}
 export AQUA_GLOBAL_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/aquaproj-aqua/{{ .profile }}/aqua.yaml"
+{{ end -}}
 export UV_PYTHON_BIN_DIR="${UV_PYTHON_BIN_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/uv/bin}"
+{{ if eq .chezmoi.os "darwin" -}}
 PATH="${AQUA_ROOT_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/aquaproj-aqua}/bin:$PATH"
-
+{{ end }}
 if ! command -v uv >/dev/null 2>&1; then
   exit 0
 fi

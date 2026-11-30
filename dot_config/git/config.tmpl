@@ -64,8 +64,11 @@
     ps = push
     st = status --short
 {{- if lookPath "gh" }}
+{{- $gh := lookPath "gh" }}
+{{- if eq .chezmoi.os "darwin" }}
 {{- /* aqua's proxy needs aqua on PATH, which tools such as brew strip. */}}
-{{- $gh := output "aqua" "which" "gh" | trim }}
+{{- $gh = output "aqua" "which" "gh" | trim }}
+{{- end }}
 [credential "https://github.com"]
 	helper =
 	helper = !{{ $gh }} auth git-credential

@@ -1,0 +1,54 @@
+{{ if eq .chezmoi.os "linux" -}}
+{{- /* Values go into a script run with sudo, so names that become paths are checked and every value is single-quoted. */ -}}
+{{- range concat .packages.linux.apt .packages.linux.go .packages.linux.cargo }}
+{{-   if contains "'" . }}{{ fail (printf "packages.linux: bad value %q" .) }}{{ end }}
+{{- end }}
+{{- range .packages.linux.aptRepos }}
+{{-   range concat (list .key .source) .only }}{{ if contains "'" . }}{{ fail (printf "aptRepos: bad value %q" .) }}{{ end }}{{ end }}
+{{-   if not (regexMatch "^[a-z0-9-]+$" .name) }}{{ fail (printf "aptRepos: bad name %q" .name) }}{{ end }}
+{{-   if not (regexMatch "^[a-z0-9-]+\\.(gpg|asc)$" .keyring) }}{{ fail (printf "aptRepos: bad keyring %q" .keyring) }}{{ end }}
+{{-   range .fingerprints }}{{ if not (regexMatch "^[0-9A-F]{40}$" .) }}{{ fail (printf "aptRepos: bad fingerprint %q" .) }}{{ end }}{{ end }}
+{{- end -}}
+#!/bin/bash
+# run_onchange_: .chezmoidata/packages.yaml の linux が変わった時だけ再実行される
+set -euo pipefail
+
+# Prints the fingerprints of the key file's primary keys, sorted and space-separated.
+primary_fingerprints() {
+  gpg --show-keys --with-colons "$1" |
+    awk -F: '$1 == "pub" { want = 1; next } want && $1 == "fpr" { print $10; want = 0 }' |
+    sort | paste -sd ' ' -
+}
+
+sudo install -d -m 0755 /etc/apt/keyrings /etc/apt/preferences.d
+{{ range .packages.linux.aptRepos -}}
+{{- $keyring := printf "/etc/apt/keyrings/%s" .keyring }}
+sudo curl -fsSL -o {{ printf "%s.new" $keyring | squote }} {{ .key | squote }}
+if [ "$(primary_fingerprints {{ printf "%s.new" $keyring | squote }})" != {{ .fingerprints | sortAlpha | join " " | squote }} ]; then
+  echo {{ printf "%s: signing key fingerprints differ from .chezmoidata/packages.yaml" .name | squote }} >&2
+  exit 1
+fi
+sudo mv {{ printf "%s.new" $keyring | squote }} {{ $keyring | squote }}
+echo {{ printf "deb [arch=amd64 signed-by=%s] %s" $keyring .source | squote }} | sudo tee {{ printf "/etc/apt/sources.list.d/%s.list" .name | squote }} >/dev/null
+{{- $origin := (splitList " " .source | first | urlParse).host }}
+printf '%s\n' {{ printf "Package: %s" (.only | join " ") | squote }} {{ printf "Pin: origin %s" $origin | squote }} 'Pin-Priority: 500' '' 'Package: *' {{ printf "Pin: origin %s" $origin | squote }} 'Pin-Priority: -1' | sudo tee {{ printf "/etc/apt/preferences.d/%s" .name | squote }} >/dev/null
+{{ end -}}
+sudo apt-get update
+sudo apt-get install -y{{ range .packages.linux.apt }} {{ . | squote }}{{ end }}
+
+# Ubuntu installs these as batcat and fdfind, names other tools do not look for.
+mkdir -p "${XDG_BIN_HOME:-$HOME/.local/bin}"
+ln -sf /usr/bin/batcat "${XDG_BIN_HOME:-$HOME/.local/bin}/bat"
+ln -sf /usr/bin/fdfind "${XDG_BIN_HOME:-$HOME/.local/bin}/fd"
+
+export GOPATH="${GOPATH:-${XDG_DATA_HOME:-$HOME/.local/share}/go}"
+{{ range .packages.linux.go -}}
+go install {{ printf "%s@latest" . | squote }}
+{{ end }}
+export CARGO_HOME="${CARGO_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/cargo}"
+export RUSTUP_HOME="${RUSTUP_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/rustup}"
+PATH="$CARGO_HOME/bin:$PATH"
+{{ range .packages.linux.cargo -}}
+cargo install --locked {{ . | squote }}
+{{ end -}}
+{{ end -}}
