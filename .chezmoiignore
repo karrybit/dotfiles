@@ -51,6 +51,12 @@ docs
 .local/state/terminal-browser
 {{ end -}}
 
+# macOS-only configuration
+{{ if eq .chezmoi.os "linux" -}}
+.config/karabiner
+.config/homebrew
+{{ end -}}
+
 # private_neo is a thin client: no Rust toolchain, no source builds
 {{ if eq .profile "private_neo" -}}
 00_rustup.sh
