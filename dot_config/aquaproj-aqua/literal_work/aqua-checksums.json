@@ -6,6 +6,11 @@
       "algorithm": "sha256"
     },
     {
+      "id": "github_release/github.com/DataDog/pup/v2.7.3/pup_2.7.3_Darwin_arm64.tar.gz",
+      "checksum": "3BDD713CEDAD5F885456D4A5C5528B1235BD3EB2C3B4795084988180674C25AE",
+      "algorithm": "sha256"
+    },
+    {
       "id": "github_release/github.com/EmbarkStudios/cargo-deny/0.22.0/cargo-deny-0.22.0-aarch64-apple-darwin.tar.gz",
       "checksum": "AA23E2F32EAF0B92EFB36DE3FC925F3E1B841FDAFCC555DDAB43D4D146CEC251",
       "algorithm": "sha256"

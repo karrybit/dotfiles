@@ -23,6 +23,7 @@ packages:
   - name: bufbuild/buf@v1.75.0
   - name: BurntSushi/ripgrep@15.2.0
   - name: dandavison/delta@0.21.2
+  - name: DataDog/pup@v2.7.3
   - name: dathere/qsv@29.0.0
   - name: direnv/direnv@v2.38.2
   - name: EmbarkStudios/cargo-deny@0.22.0
