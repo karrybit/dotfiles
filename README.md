@@ -147,11 +147,13 @@ chmod +x aqua-installer
 ```
 
 ```sh
-# 2. Install chezmoi and apply dotfiles
+# 2. Install chezmoi, review what the first apply would overwrite, then apply
 sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin
 export PATH="$HOME/.local/bin:$PATH"
-chezmoi init --apply karrybit/dotfiles
+chezmoi init karrybit/dotfiles
 # When prompted, enter: private_minipc
+chezmoi apply --dry-run --verbose
+chezmoi apply
 ```
 
 ```sh
