@@ -1,7 +1,3 @@
-if [[ "${OSTYPE}" != darwin* ]]; then
-    return 0
-fi
-
 if ! command -v aqua >/dev/null 2>&1; then
     printf "\033[33maqua not found; skipping aqua update\033[0m\n" >&2
     return 0
@@ -28,6 +24,10 @@ __lib_require_commands chezmoi git jq __lib_chezmoi_profile || return 1
         fi
     fi
 
+    # Homebrew owns the aqua binary on macOS.
+    if [[ "${OSTYPE}" != darwin* ]]; then
+        aqua update-aqua || exit
+    fi
     aqua -c "${_aqua_config}" update || exit
     aqua -c "${_aqua_config}" update-checksum -prune || exit
     aqua -c "${_aqua_config}" install || exit
