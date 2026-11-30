@@ -287,6 +287,29 @@ The preview, below the listing at the pane's full width, shows the hovered
 file (glow for Markdown, bat otherwise) or the folder's contents. Mouse clicks
 and the wheel select entries; `Esc` or `Ctrl-C` quits.
 
+### Datadog (`work`)
+
+The `work` profile enables the `datadog@claude-plugins-official` Claude Code
+plugin and installs the Pup CLI (`DataDog/pup`) through aqua.
+
+- An empty `~/.ddviz/DDVIZ_DISABLED` keeps the plugin's macOS chart panel from
+  starting. The plugin's hook exits on this file before it sends any
+  telemetry, so the file also stops that telemetry.
+- `PUP_READ_ONLY=true` (`zshenv.d/20_tool_pup.zsh`) makes Pup refuse write
+  commands. It guards the Pup side only and does not limit what a token can do.
+
+Authenticate once per machine:
+
+1. Plugin: in Claude Code, run `/ddsetup` and choose the Datadog site (it only
+   saves the domain), then `/reload-plugins`, then `/mcp`, select
+   `plugin:datadog:mcp`, and authenticate. Whether the MCP server can write is
+   decided by the organization's MCP Write Access setting, the user's role, and
+   the OAuth scopes granted, not by this setup.
+2. Pup: run `pup auth login --read-only`. The consent page still offers Full or
+   Limited access with Full selected, because Pup requests a scope the page
+   treats as a write permission. Choosing Limited drops it and can break some
+   commands, such as Database Monitoring queries.
+
 ### terminal-browser
 
 terminal-browser (`work` profile, the Homebrew cask in `Brewfile.work`) draws
