@@ -6,10 +6,12 @@ bodies, issues, and documents such as a README or Design Doc are out of scope.
 
 ## Replying
 
-- When replying to a request, write the result of what was asked first, in the
-  requester's own words, then ask for the next decision or task.
-- When replying to a question, quote the question and answer directly beneath
-  it, without a preamble or heading.
+- When replying to a request, lead with the result of what was asked, in the
+  requester's own words, and make the next decision or task you need from them
+  easy to find, since the opening is what the recipient reads first.
+- When replying to a question, make plain which question each answer
+  addresses, for example by quoting it, so the recipient does not have to
+  search the thread for it.
 - When the recipient asks whether you can do something ("can you ...?"), answer
   whether it can be done and under what constraints.
 

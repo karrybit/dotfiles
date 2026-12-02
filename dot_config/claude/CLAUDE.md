@@ -86,8 +86,9 @@ Reference files named below live in `~/.local/share/agents/docs/`.
   the likeliest place for a violation to slip through unstated.
 - Treat a documentation-affecting configuration change as complete only after
   reviewing the relevant README.
-- Before committing work that created new files, inventory them and classify
-  each as canonical, draft, merged, or deletion candidate.
+- Before committing work that created new files, inventory them and decide
+  for each whether it stays, with the reason, since a file made along the way
+  otherwise gets committed by default.
 - Report deletion candidates with evidence; delete drafts and obsolete-looking
   files only when the user requests cleanup.
 - Before finishing work that changed multiple artifacts, review them as one

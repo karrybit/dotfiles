@@ -25,8 +25,10 @@ be kept as a procedure.
   repository's `bin/`.
 - Put any other script expected to run again across sessions or repositories,
   be handed to another agent, or be kept as an executable procedure under
-  `$XDG_DATA_HOME/agents/scripts/`, in a named subdirectory holding `README.md`
-  and `bin/`.
+  `$XDG_DATA_HOME/agents/scripts/`, in a subdirectory of its own, since
+  `.chezmoiignore` promotes a script set to management by its subdirectory; put
+  its usage where another agent finds it (the existing sets use `README.md`
+  and `bin/`).
 - When a pipeline is needed repeatedly as one allowed or sandbox-excluded call,
   add it as a script where this section or the CLAUDE.md scratchpad rule places
   it, and run it as one call.

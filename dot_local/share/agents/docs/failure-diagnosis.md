@@ -12,9 +12,10 @@ escalate, or fix a bug.
   the leading hypothesis.
 - Classify a failure by what the system reported, not by how the agent
   misbehaved.
-- When the same blocker survives three focused recovery attempts, or the next
-  step would be speculative rather than evidence-seeking, stop and escalate
-  with the evidence collected.
+- When a recovery attempt on the same blocker yields no new evidence, or the
+  next step would be speculative rather than evidence-seeking, stop and
+  escalate with the evidence collected, since further attempts no longer
+  narrow the cause.
 
 ## Fixing
 

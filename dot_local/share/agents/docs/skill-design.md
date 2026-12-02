@@ -12,15 +12,15 @@ a skill at all is in `instruction-maintenance.md`.
   produces it.
 - When a skill exists to use one specific skill well, name that skill; this is
   the only exception to the rule above.
-- When a task needs several skills combined, put the combination in a separate
-  orchestrator skill, leave the combined skills unaware of it, and keep them
-  separate instead of merging them.
-- When the same combination serves several callers, make the orchestrator
+- When a task needs several skills combined, hold the combination outside the
+  combined skills and keep them separate instead of merging them, since a
+  skill that knows its partners cannot be reused or replaced alone.
+- When the same combination serves several callers, make the part holding it
   general too, so a system-specific layer only picks general skills and passes
   them values.
-- When a system routes among many skills, map each of its states to the skill
-  to use in one table in that system's instruction file, instead of having the
-  skills name each other.
+- When a system routes among many skills, keep the mapping from each of its
+  states to the skill to use in one place in that system's instruction file,
+  instead of having the skills name each other.
 - When one skill mixes driving a general tool with operating one system, split
   it: the general skill drives the tool, and the system's skill uses it.
 - When one skill holds both sides of a hand-off (writing a report and acting on
