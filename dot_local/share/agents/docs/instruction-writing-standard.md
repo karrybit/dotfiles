@@ -18,11 +18,13 @@ Sources:
 Revalidate when:
 
 - the model ID you are running as is not listed in Models checked;
-- 90 days have passed since Checked;
+- Checked is old enough that the Sources may have changed (for example, 90
+  days), since nothing announces an edit to them;
 - two rows in Cases share the same cause.
 
-This file fixes the form and the numbers for five kinds of instruction file:
-`CLAUDE.md`, `AGENTS.md`, `SKILL.md`, subagent definitions, and rule files.
+This file fixes the checkable outcomes and the constraints that cannot move for
+five kinds of instruction file: `CLAUDE.md`, `AGENTS.md`, `SKILL.md`, subagent
+definitions, and rule files; for means and form it gives principles (C10).
 The writing principles come from the `writing-for-agents` skill; where the two
 disagree, this file wins.
 
@@ -34,7 +36,8 @@ date in Cases), `[inferred]` is unverified reasoning.
 
 - Compare your model ID with Models checked; when it is missing, or when another
   Revalidate when trigger holds, run Revalidation before the edit. [inferred]
-- Keep the file's current language; write one language per file. [inferred]
+- Keep the file's current language, since a file that mixes languages splits
+  its terms. [inferred]
 - When delegating the edit, name this file's path in the delegation prompt,
   since a subagent acts on its prompt. [inferred]
 
@@ -42,16 +45,19 @@ date in Cases), `[inferred]` is unverified reasoning.
 
 These apply to all five kinds.
 
-- C1: Write one rule per bullet, in the form `When <situation>, <action>.`,
-  with one action per bullet; omit the situation when the heading states it.
-  [inferred]
+- C1: Give each bullet one rule whose situation and action a reader can pick
+  out, since a bullet holding several rules blurs where each ends; for example,
+  `When <situation>, <action>.`. Omit the situation when the heading states
+  it. [inferred]
 - C2: Group rules under `##` headings that name a situation or topic, with
   bullets under each heading. [doc]
-- C3: Use a table only to map a situation to a destination or a name to a
-  meaning. [inferred]
+- C3: Use a table for information looked up by matching one column against
+  another, such as a situation and its destination, and keep rules in bullets,
+  since a rule split across cells loses its situation and action. [inferred]
 - C4: Use a numbered list only for steps whose order matters, and end each step
-  with a `Completion:` line (`完了条件:` in Japanese files) stating an outcome
-  checkable from output. [inferred]
+  with a `Completion:` line (`完了条件:` in Japanese files), the word
+  `instruction-lint` looks for, stating an outcome checkable from output.
+  [inferred]
 - C5: Wrap only non-rule material in XML tags: examples (`<example>`), pasted
   text, and output templates. [doc]
 - C6: Write emphasis words and capitals (`MUST`, `IMPORTANT`, `NEVER`,
@@ -60,8 +66,8 @@ These apply to all five kinds.
   check, and leave one line saying what enforces it. [doc]
 - C8: State what to do; when a prohibition is needed, put the action to take
   instead on the same line. [inferred]
-- C9: Give a reason as one clause after the rule, and only when it changes how
-  exceptions are judged; leave history to commit messages. [doc]
+- C9: Give a reason beside the rule only when it changes how exceptions are
+  judged; leave history to commit messages. [doc]
 - C10: For the outcome to reach and the constraints to keep, write checkable
   terms (commands, paths, numbers, formats) in place of "appropriately",
   "sufficiently", or "as much as possible". [doc] For the means and form of
@@ -80,7 +86,8 @@ These apply to all five kinds.
   rule's situation with the rule inline and behind the pointer, and keep the
   move only when the pointer version passes at least as often. [inferred]
 - C14: In Japanese, keep the subject and object explicit and end each sentence
-  with a verb. [inferred]
+  with its predicate, since a sentence that stops at a noun leaves the relation
+  to guess; headings and table cells are not sentences. [inferred]
 
 ## Per-Kind Rules
 
@@ -89,14 +96,15 @@ These apply to all five kinds.
 - User-scope files hold only behavior rules that apply in every repository; put
   repository rules in that repository's instruction file. [doc]
 - Leave out what the code or configuration already shows. [doc]
-- Name headings after the situation they govern (`## When Committing`).
-  [inferred]
+- Name headings after the situation they govern (for example,
+  `## When Committing`), since the agent finds the rules that apply by matching
+  its situation to a heading. [inferred]
 
 ### `AGENTS.md`
 
-- State the agent's role in the first sentence, then reference tables
-  (information sources, write destinations), then one section per situation.
-  [inferred]
+- Make the agent's role clear at the top and let a reader find the reference
+  tables (information sources, write destinations) and the rules for each
+  situation, in the order the file's content reads best. [inferred]
 - Put a tool's internals in its README or `--help`, and keep only when and what
   to run here. [inferred]
 - Put an exception or standing permission directly under the rule it modifies.
@@ -119,16 +127,19 @@ These apply to all five kinds.
 
 - Write the `description` as the situations to delegate in, kept short; add
   "use proactively" when delegation should be eager. [doc]
-- Order the body as: role in one sentence, what the request contains, numbered
-  steps, numbered report items, then `Completion:`. [inferred]
+- Give the body the role, what the request contains, the steps, the report
+  items, and the completion criterion, in the order the task reads best, since
+  a research task and an implementation task read best in different orders.
+  [inferred]
 - Make the body self-sufficient: the subagent sees only this prompt and basic
   environment details, not the caller's conversation. [doc]
 - Limit `tools` to what the steps need. [doc]
 
 ### Rule Files and Reference Files
 
-- Cover one topic per file and state in the first line when to read it.
-  [inferred]
+- Cover one topic per file and state at the top when to read it, since a
+  reader reaching the file through a pointer decides from its opening whether
+  it applies. [inferred]
 - Put the line that triggers reading the file in the caller's section for that
   situation. [doc]
 - Scope a file under `.claude/rules/` with `paths`. [doc]
@@ -156,24 +167,28 @@ These apply to all five kinds.
 
 ## Small Evaluation
 
-1. Write one case per rule: a one-sentence request that creates the situation, a
+1. Write one case per rule: a request that creates the situation, a
    grader (an output regex or the tool called), and the old and new wording.
    Completion: each case has all three parts.
 2. For a `SKILL.md` or subagent, run the case with `claude plugin eval`; for a
    `CLAUDE.md` or `AGENTS.md`, place the candidate as `CLAUDE.md` in a scratch
-   directory and run `claude -p "<request>" --model <model-id>` 3 times per
-   wording (without `--bare`, which skips `CLAUDE.md`).
-   Completion: each wording has a pass count out of 3.
-3. Adopt the new wording when it passes at least as often as the old; rerun
-   with 5 runs when the counts differ by one.
+   directory and run `claude -p "<request>" --model <model-id>` (without
+   `--bare`, which skips `CLAUDE.md`). Run each wording the same number of
+   times, enough that run-to-run variance cannot decide the comparison (for
+   example, 3), since the count needed depends on how much the outputs vary.
+   Completion: each wording has a pass count and the number of runs.
+3. Adopt the new wording when it passes at least as often as the old; add runs
+   to both wordings when the difference is within run-to-run variance.
    Completion: each rule is tagged `[measured]` with the model ID and date in
    its Cases row, or the wording is reverted.
 
 ## Adding a Case
 
 - When an agent breaks or misreads an instruction, append a row to Cases.
-- Pick the cause from: (a) line form, (b) file too long, (c) contradicting
-  lines, (d) a rule without exceptions that belongs in a hook.
+- Name the cause, using one of (a) line form, (b) file too long, (c)
+  contradicting lines, or (d) a rule without exceptions that belongs in a hook
+  when it fits, and a new one when none does, since a closed list drops causes
+  not seen yet.
 - When one case points at a rule, fix only the line in that instruction file;
   when two cases share a cause, fix the rule here and name it in their rows.
 
