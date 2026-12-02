@@ -13,6 +13,7 @@ Sources:
 - <https://code.claude.com/docs/en/plugin-evals.md>
 - <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md>
 - <https://github.com/agentsmd/agents.md>
+- <https://www.anthropic.com/constitution>
 
 Revalidate when:
 
@@ -61,8 +62,13 @@ These apply to all five kinds.
   instead on the same line. [inferred]
 - C9: Give a reason as one clause after the rule, and only when it changes how
   exceptions are judged; leave history to commit messages. [doc]
-- C10: Write checkable terms (commands, paths, numbers, formats) in place of
-  "appropriately", "sufficiently", or "as much as possible". [doc]
+- C10: For the outcome to reach and the constraints to keep, write checkable
+  terms (commands, paths, numbers, formats) in place of "appropriately",
+  "sufficiently", or "as much as possible". [doc] For the means and form of
+  reaching it (categories, counts, placement, order), give the principle and
+  its reason instead of a fixed choice. [doc] Fix such a choice only when an
+  external source or a constraint that cannot move decides it, and name that
+  source or constraint. [inferred]
 - C11: State each fact in one place and refer to it elsewhere by section name;
   after editing, search the file for lines that contradict the edited one.
   [doc]
