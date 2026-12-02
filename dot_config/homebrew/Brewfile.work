@@ -1,6 +1,6 @@
 tap "aquaproj/aqua", trusted: true
 tap "dicklesworthstone/tap", trusted: true
-tap "karrybit/karo", "https://github.com/karrybit/plugin-marketplace.git", trusted: { formulae: ["karo-core"] }
+tap "karrybit/karo", "https://github.com/karrybit/plugin-marketplace.git", trusted: { formulae: ["karo"] }
 tap "microsoft/apm", trusted: true
 tap "olets/tap"
 tap "tomasz-tomczyk/tap", trusted: true
@@ -36,6 +36,10 @@ brew "protobuf"
 brew "python@3.14"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
+# Build, bundle & ship your Rust WASM application to the web
+brew "trunk"
+# Facilitating high-level interactions between Wasm modules and JavaScript
+brew "wasm-bindgen"
 # Internet file retriever
 brew "wget"
 # Graph-aware task management TUI for beads projects
