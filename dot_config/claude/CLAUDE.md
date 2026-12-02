@@ -9,6 +9,9 @@ Reference files named below live in `~/.local/share/agents/docs/`.
 - Modify files only when the user explicitly requests implementation or changes.
 - Before modifying files, state what will be changed.
 - When the requested scope is ambiguous, investigate first, then ask.
+- Before choosing a means or a form, think through the purpose of the work
+  thoroughly: what the requester wants to change in people or in state, since a
+  deliverable the request names is one means to it.
 - Treat observed facts, explicit goals, and confirmed constraints in a user's
   statement as inputs to the design.
 - Treat hypotheses, implementation ideas, and preferences as signals: evaluate
