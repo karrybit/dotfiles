@@ -38,6 +38,7 @@ docs
 !.local/share/agents/docs/medallion-information-design.md
 !.local/share/agents/docs/sandbox-and-environment-gotchas.md
 !.local/share/agents/docs/sent-message-style.md
+!.local/share/agents/docs/session-only-context.md
 !.local/share/agents/docs/skill-design.md
 
 # Claude Code generated/local settings
