@@ -155,13 +155,16 @@ chsh -s "$(command -v zsh)"
 update chezmoi, run its lines again with the newer version.
 
 ```sh
-# 1. Install aqua v2.66.1 with aqua-installer v4.1.2, checked against the
+# 1. Bootstrap aqua v2.66.1 with aqua-installer v4.1.2, checked against the
 #    checksum published in the installer's v4.1.2 release notes
 curl -sSfL -O https://raw.githubusercontent.com/aquaproj/aqua-installer/v4.1.2/aqua-installer
 echo "644692ba00e9bb45906aa39370fb1f2b972046ba6801b2ae348b7380c40e6a4b  aqua-installer" | sha256sum -c -
 chmod +x aqua-installer
 ./aqua-installer -v v2.66.1
 ```
+
+v2.66.1 is only the first version: `upup` runs `aqua update-aqua` on Linux
+and raises aqua to the latest release. On macOS, Homebrew's upgrade raises it.
 
 ```sh
 # 2. Review what the first apply would overwrite, then apply
