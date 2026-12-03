@@ -36,8 +36,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/aquasecurity/tfsec/v1.28.14/tfsec_1.28.14_darwin_arm64.tar.gz",
-      "checksum": "F39D59A3F9BE4EEB3D965657653AD62243103A3D921CE52CA8F907CFF45896F5",
+      "id": "github_release/github.com/aquasecurity/trivy/v0.77.0/trivy_0.77.0_macOS-ARM64.tar.gz",
+      "checksum": "83A0ED9B360E31C07B9BDFED3DADEA01136F83FBE3B7F6F57112B2AA033783C5",
       "algorithm": "sha256"
     },
     {
