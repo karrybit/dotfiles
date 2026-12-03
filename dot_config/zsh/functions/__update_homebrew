@@ -23,7 +23,9 @@ __lib_require_commands chezmoi git jq __lib_chezmoi_profile || return 1
     brew cleanup || exit
 
     # --no-go --no-uv --no-cargo: go, uv, and cargo install their own tools; keep them out of the Brewfile
-    brew bundle dump -f --no-go --no-uv --no-cargo --file "${_brewfile}" || exit
+    # --no-npm: `brew bundle install` runs npm with brew's own PATH, which
+    # lacks aqua, so aqua's npm proxy cannot start there
+    brew bundle dump -f --no-go --no-uv --no-cargo --no-npm --file "${_brewfile}" || exit
 
     __lib_chezmoi_commit_file \
         "${_brewfile}" \
