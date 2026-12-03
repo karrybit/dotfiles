@@ -72,8 +72,9 @@
   `extraKnownMarketplaces` in `dot_config/claude/settings.base.pkl`), called
   `kstack:<name>` and `karo:<name>`. Change them in that repository: this
   repository holds no copy of either plugin.
-- `dot_config/karo/config.yaml` deploys to `~/.config/karo/config.yaml`, the
-  `config.yaml` that the karo plugin reads from `$KARO_CONFIG_HOME`.
+- This repository does not manage the karo settings: the karo plugin reads
+  `config.toml` and `publish-terms` from `$KARO_CONFIG_HOME` (`~/.config/karo`
+  when unset).
 - `run_onchange_04_prune-skills.sh.tmpl` removes skills deployed directly
   under `~/.config/claude/skills/` whose source entry is gone, which chezmoi
   does not do on its own. It only removes skills recorded in its own manifest,

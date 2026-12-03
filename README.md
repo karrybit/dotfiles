@@ -53,7 +53,6 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
 ~/.config/claude/CLAUDE.md    ← user-level agent instructions
 ~/.local/share/agents/docs/   ← agent source summaries and reference files
 ~/.local/share/agents/scripts/ ← reusable agent-operated scripts
-~/.config/karo/config.yaml    ← settings the karo plugin's scripts read ($KARO_CONFIG_HOME)
 ```
 
 `chezmoi apply` deploys source → live. The `dot_` prefix is converted to `.` (e.g. `dot_config/` → `~/.config/`).

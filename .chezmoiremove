@@ -41,6 +41,10 @@
 # The karo launcher is installed by the Homebrew formula karo-core.
 .local/bin/karo
 
+# The karo plugin no longer reads config.yaml; its settings are config.toml
+# and publish-terms.
+.config/karo/config.yaml
+
 # The fb file browser was retired.
 .config/zsh/functions/fb
 .config/zsh/functions/__fb_ls

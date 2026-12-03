@@ -225,7 +225,10 @@ given files merged the way Claude Code merges settings layers.
 
 `karo` opens a long-lived Claude Code session for the karo record
 repository, `$KARO_HOME` (`~/karo` when unset), in a herdr workspace labelled
-`karo`, and `karo init` sets up what it needs under `HOME` once. It is
+`karo`, and `karo init` sets up what it needs under `HOME` once. `$KARO_HOME`
+holds the Vault, `AGENTS.md`, `policy`, and `.claude`; the settings
+(`config.toml` and `publish-terms`) live in `$KARO_CONFIG_HOME`
+(`~/.config/karo` when unset), which this repository does not manage. It is
 installed by the Homebrew formula `karo-core` from the
 `karrybit/plugin-marketplace` tap; `karo --help` and `man karo` describe
 its commands and steps.
