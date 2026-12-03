@@ -116,8 +116,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.66.3/lazygit_0.66.3_darwin_arm64.tar.gz",
-      "checksum": "6873E6B7A538B521C4D7FF3F76EC49E6DCAFA41E6053A6AAE33C12F62663E163",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.67.0/lazygit_0.67.0_darwin_arm64.tar.gz",
+      "checksum": "AA022063125F758BA32ACDE9F983D86CF61ED29251BC591E15C663FF9DB97F08",
       "algorithm": "sha256"
     },
     {
@@ -246,8 +246,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.43.1.pkg",
-      "checksum": "9572D606A47FE3EEAC2DE0FEEE774451058DC83EAC42531908186B1ED8B29AB0",
+      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.43.2.pkg",
+      "checksum": "C85493D8BA839A6185354BC2C66B2CD1A7603D8F43AAD8BB0C23AF8D540C671A",
       "algorithm": "sha256"
     },
     {
@@ -271,8 +271,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_darwin_arm64.zip",
-      "checksum": "DA0C7EF278A911347862758E7573A5907365E66485C2637CF5C217C5E227992E",
+      "id": "http/releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_darwin_arm64.zip",
+      "checksum": "1EC818694F4905A016F34DAF131EA6E8A058D1C8FB031ECA3B63A19D1F22D184",
       "algorithm": "sha256"
     },
     {
