@@ -13,8 +13,8 @@
 # Nix package management was retired.
 .config/zsh/functions/__update_nix
 
-# yazi was replaced by the fb zsh function. Its plugins under
-# .config/yazi/plugins were installed outside chezmoi.
+# yazi was retired. Its plugins under .config/yazi/plugins were installed
+# outside chezmoi.
 .config/yazi
 
 # Plannotator was retired.
@@ -40,3 +40,7 @@
 
 # The karo launcher is installed by the Homebrew formula karo-core.
 .local/bin/karo
+
+# The fb file browser was retired.
+.config/zsh/functions/fb
+.config/zsh/functions/__fb_ls

@@ -267,28 +267,6 @@ Every deletion is appended with its SHA to
 `$XDG_STATE_HOME/git-vacuum/deleted.tsv`; restore one with
 `git branch <name> <sha>`.
 
-### File browser (fb)
-
-```bash
-fb [dir]   # browse dir (default: the current directory) one level at a time
-```
-
-`fb` lists one directory at a time in fzf, including dotfiles but not `.git`.
-Folders come before files; within each, names starting with `YYYY-MM-DD` come
-first, newest creation time first (modification time where the filesystem does
-not record creation), and the rest follow in name order. Selecting a
-folder enters it and `../` goes back to the parent; `../` is not shown in the
-starting directory, so browsing stays inside it. Selecting a file opens it in a
-pager in the same terminal — Markdown with `glow -p`, everything else with
-`bat --paging=always` — and quitting the pager (`q`) returns to the listing.
-Inside a Herdr pane, the pane is named `<its name> - <path from the starting
-directory>` while the file is open and gets its name back when the pager quits.
-`Right` does the same as `Enter`, and `Left` goes to the parent (nothing in the
-starting directory), so the arrow keys do not move the cursor in the query.
-The preview, below the listing at the pane's full width, shows the hovered
-file (glow for Markdown, bat otherwise) or the folder's contents. Mouse clicks
-and the wheel select entries; `Esc` or `Ctrl-C` quits.
-
 ### Datadog (`work`)
 
 The `work` profile enables the `datadog@claude-plugins-official` Claude Code
