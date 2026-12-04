@@ -27,7 +27,7 @@ __lib_require_commands chezmoi git jq || return 1
     _puppeteer_range=$(npm view @mermaid-js/mermaid-cli@latest peerDependencies.puppeteer) || exit
 
     # The lock alone changes here; `chezmoi apply` runs `npm ci` from it.
-    npm install --package-lock-only --ignore-scripts --save-exact \
+    npm install --package-lock-only --save-exact \
         "${_packages[@]}" "puppeteer@${_puppeteer_range}" || exit
 
     __lib_chezmoi_commit_file \

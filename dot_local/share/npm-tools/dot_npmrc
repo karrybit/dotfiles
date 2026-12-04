@@ -1,0 +1,2 @@
+# Dependency install scripts are the usual npm supply-chain vector.
+ignore-scripts=true

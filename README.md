@@ -40,9 +40,11 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
   `dot_local/share/npm-tools/package.json` pins them with exact versions and
   `package-lock.json` pins their dependencies; `chezmoi apply` runs `npm ci`
   there with aqua's node whenever the lock changes, and
-  `node_modules/.bin` is on PATH. mermaid-cli renders with puppeteer's
-  chrome-headless-shell, so `package.json` also pins `puppeteer` and skips
-  the full Chrome download. `upup` raises each CLI to its latest version and
+  `node_modules/.bin` is on PATH. The directory's `.npmrc` sets
+  `ignore-scripts`, so no dependency's install script runs. mermaid-cli
+  renders with puppeteer's chrome-headless-shell, so `package.json` also
+  pins `puppeteer`, and the same script installs only that browser with
+  `puppeteer browsers install chrome-headless-shell`. `upup` raises each CLI to its latest version and
   puppeteer to the newest one within mermaid-cli's peer range, then commits
   the regenerated lock. Global installs (`npm install -g`) stay unused
 - **uv** manages Python (`dot_config/uv/dot_python-version`) and **rustup**
