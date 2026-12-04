@@ -34,8 +34,17 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
   `registry.yaml` and is allowed by name in its `aqua-policy.yaml`, which
   `AQUA_POLICY_CONFIG` loads. npm's global packages stay out of the
   Brewfile (`brew bundle dump --no-npm`): `brew bundle install` runs npm
-  with a PATH that lacks aqua, so aqua's npm proxy cannot start. Run an npm
-  CLI such as ccusage with `npx <package>@latest` instead of installing it
+  with a PATH that lacks aqua, so aqua's npm proxy cannot start
+- **npm** installs the npm-distributed CLIs on `work` (mermaid-cli, likec4,
+  ccusage), since aqua cannot install npm packages.
+  `dot_local/share/npm-tools/package.json` pins them with exact versions and
+  `package-lock.json` pins their dependencies; `chezmoi apply` runs `npm ci`
+  there with aqua's node whenever the lock changes, and
+  `node_modules/.bin` is on PATH. mermaid-cli renders with puppeteer's
+  chrome-headless-shell, so `package.json` also pins `puppeteer` and skips
+  the full Chrome download. `upup` raises each CLI to its latest version and
+  puppeteer to the newest one within mermaid-cli's peer range, then commits
+  the regenerated lock. Global installs (`npm install -g`) stay unused
 - **uv** manages Python (`dot_config/uv/dot_python-version`) and **rustup**
   manages the Rust toolchain (not on `private_neo`), since aqua does not
   handle those runtimes

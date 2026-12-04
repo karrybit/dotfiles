@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "12.2.0",
+    "ccusage": "20.1.2",
+    "likec4": "1.61.1",
+    "puppeteer": "25.19.0"
+  },
+  "puppeteer": {
+    "chrome": {
+      "skipDownload": true
+    }
+  }
+}

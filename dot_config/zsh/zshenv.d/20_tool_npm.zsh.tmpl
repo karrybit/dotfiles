@@ -8,3 +8,6 @@ export NODE_GYP_CACHE=$XDG_CACHE_HOME/node-gyp
 export NODE_REPL_HISTORY=$XDG_DATA_HOME/node_repl_history
 
 path=("$XDG_DATA_HOME/npm/bin" $path)
+{{- if eq .profile "work" }}
+path=("$XDG_DATA_HOME/npm-tools/node_modules/.bin" $path)
+{{- end }}

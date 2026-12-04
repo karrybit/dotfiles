@@ -52,6 +52,8 @@ docs
 .local/state/terminal-browser
 .ddviz
 .config/zsh/zshenv.d/20_tool_pup.zsh
+.local/share/npm-tools
+08_npm_tools.sh
 {{ end -}}
 
 # macOS-only configuration

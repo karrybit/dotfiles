@@ -1,0 +1,37 @@
+local _dir="${XDG_DATA_HOME:-$HOME/.local/share}/npm-tools"
+
+# Only the profiles that deploy npm-tools have its package.json.
+if [[ ! -f "${_dir}/package.json" ]]; then
+    return 0
+fi
+
+if ! command -v npm >/dev/null 2>&1; then
+    printf "\033[33mnpm not found; skipping npm tools update\033[0m\n" >&2
+    return 0
+fi
+
+__lib_require_commands chezmoi git jq || return 1
+
+# zsh ignores errexit, even inside a subshell, while a caller tests the status
+# (`__update_npm_tools || _failed=1` in __uppkg), so each step exits explicitly.
+(
+    local _names
+    local _puppeteer_range
+    local -a _packages
+
+    cd "${_dir}" || exit
+
+    _names=$(jq -r '.dependencies | keys[] | select(. != "puppeteer")' package.json) || exit
+    _packages=(${^${(f)_names}}@latest)
+    # puppeteer's latest major can be ahead of the one mermaid-cli supports.
+    _puppeteer_range=$(npm view @mermaid-js/mermaid-cli@latest peerDependencies.puppeteer) || exit
+
+    # The lock alone changes here; `chezmoi apply` runs `npm ci` from it.
+    npm install --package-lock-only --ignore-scripts --save-exact \
+        "${_packages[@]}" "puppeteer@${_puppeteer_range}" || exit
+
+    __lib_chezmoi_commit_file \
+        "${_dir}" \
+        "dot_local/share/npm-tools" \
+        "chore: update npm tools"
+)
