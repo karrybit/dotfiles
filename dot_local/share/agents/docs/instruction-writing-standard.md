@@ -64,8 +64,9 @@ These apply to all five kinds.
   `ALWAYS`, `CRITICAL`, `必ず`, `絶対`) as plain wording instead. [doc]
 - C7: Move a rule that allows no exception into a hook, deny rule, or tool
   check, and leave one line saying what enforces it. [doc]
-- C8: State what to do; when a prohibition is needed, put the action to take
-  instead on the same line. [inferred]
+- C8: State what to do; when a prohibition is needed, pair it with the action to
+  take instead, since a prohibition alone keeps the banned behavior in view.
+  [inferred]
 - C9: Give a reason beside the rule only when it changes how exceptions are
   judged; leave history to commit messages. [doc]
 - C10: For the outcome to reach and the constraints to keep, write checkable
@@ -85,9 +86,10 @@ These apply to all five kinds.
   the trigger. [doc] Before keeping the move, run Small Evaluation on the
   rule's situation with the rule inline and behind the pointer, and keep the
   move only when the pointer version passes at least as often. [inferred]
-- C14: In Japanese, keep the subject and object explicit and end each sentence
-  with its predicate, since a sentence that stops at a noun leaves the relation
-  to guess; headings and table cells are not sentences. [inferred]
+- C14: In Japanese, write each sentence so the relations among its parts are
+  explicit (subject, object, predicate), since a sentence that stops at a noun
+  leaves the relation to guess; headings and table cells are not sentences.
+  [inferred]
 
 ## Per-Kind Rules
 
@@ -96,19 +98,19 @@ These apply to all five kinds.
 - User-scope files hold only behavior rules that apply in every repository; put
   repository rules in that repository's instruction file. [doc]
 - Leave out what the code or configuration already shows. [doc]
-- Name headings after the situation they govern (for example,
-  `## When Committing`), since the agent finds the rules that apply by matching
-  its situation to a heading. [inferred]
+- Name each heading after the situation or topic it governs, as C2 allows (for
+  example, `## When Committing` or `## Command-Line Tools`), since the agent
+  finds the rules that apply by matching its situation to a heading. [inferred]
 
 ### `AGENTS.md`
 
 - Make the agent's role clear at the top and let a reader find the reference
   tables (information sources, write destinations) and the rules for each
   situation, in the order the file's content reads best. [inferred]
-- Put a tool's internals in its README or `--help`, and keep only when and what
-  to run here. [inferred]
-- Put an exception or standing permission directly under the rule it modifies.
-  [inferred]
+- Leave a tool's internals to its README or `--help` and keep only when and what
+  to run here, since a copy of them drifts from the tool. [inferred]
+- Keep an exception or standing permission beside the rule it modifies, since a
+  reader who finds the rule must also see what limits it. [inferred]
 
 ### `SKILL.md`
 
@@ -137,9 +139,9 @@ These apply to all five kinds.
 
 ### Rule Files and Reference Files
 
-- Cover one topic per file and state at the top when to read it, since a
-  reader reaching the file through a pointer decides from its opening whether
-  it applies. [inferred]
+- Keep a file to one topic, so one pointer trigger names it, and state when to
+  read it in the opening, since a reader reaching the file through a pointer
+  decides from its opening whether it applies. [inferred]
 - Put the line that triggers reading the file in the caller's section for that
   situation. [doc]
 - Scope a file under `.claude/rules/` with `paths`. [doc]
