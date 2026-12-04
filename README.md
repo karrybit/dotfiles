@@ -36,7 +36,8 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
   Brewfile (`brew bundle dump --no-npm`): `brew bundle install` runs npm
   with a PATH that lacks aqua, so aqua's npm proxy cannot start
 - **npm** installs the npm-distributed CLIs on `work` (mermaid-cli, likec4,
-  ccusage) and the diagram zoom library `@panzoom/panzoom`, since aqua cannot
+  ccusage), the diagram zoom library `@panzoom/panzoom`, and the code
+  highlighting browser build `@highlightjs/cdn-assets`, since aqua cannot
   install npm packages.
   `dot_local/share/npm-tools/package.json` pins them with exact versions and
   `package-lock.json` pins their dependencies; `chezmoi apply` runs `npm ci`
