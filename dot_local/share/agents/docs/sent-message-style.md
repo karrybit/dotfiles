@@ -20,10 +20,9 @@ bodies, issues, and documents such as a README or Design Doc are out of scope.
 - Write why something cannot be done, and the planned work on your side, only
   when the recipient needs it for a decision or action.
 - When asking another person or team to do work, write the outcome you want and
-  the facts they need to judge it, and leave the means they own to them, naming
-  a means only when the requester stated it or the recipient asked for one.
+  the facts they need to judge it, and leave the means and schedule they own to
+  them, naming one only when the requester stated it or the recipient asked for
+  one; when the draft contains one and the materials hold no instruction from
+  the requester, list it as a point to confirm.
 - Address recipients separately by role, and phrase what a recipient decides as
   a question to them.
-- Propose an approach or schedule that adds work for the development team only
-  when the requester stated it; when the draft contains one and the materials
-  hold no instruction from the requester, list it as a point to confirm.
