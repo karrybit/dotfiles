@@ -6,8 +6,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DataDog/pup/v3.0.2/pup_3.0.2_Darwin_arm64.tar.gz",
-      "checksum": "2589A738E6CE2DC9D6C865F3572BD3E0EC028F29CE53AC99DF4ACD6AF9BCAE42",
+      "id": "github_release/github.com/DataDog/pup/v3.0.4/pup_3.0.4_Darwin_arm64.tar.gz",
+      "checksum": "C8598CCD028611CCF0BE5AEF652479A2EB47D5CCFDD9ED929B49FD983A599D99",
       "algorithm": "sha256"
     },
     {
@@ -191,8 +191,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/rvben/rumdl/v0.4.0/rumdl-v0.4.0-aarch64-apple-darwin.tar.gz",
-      "checksum": "CA6E4E938BCC816EA1DC3AE5964EA990E87BF2C7390C61F9A8E998130072B4D8",
+      "id": "github_release/github.com/rvben/rumdl/v0.4.1/rumdl-v0.4.1-aarch64-apple-darwin.tar.gz",
+      "checksum": "FDE2DC181670BF091D2F197317AA8414C423FDBC93427C3ADD91466413472E5F",
       "algorithm": "sha256"
     },
     {
@@ -246,13 +246,13 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.43.4.pkg",
-      "checksum": "C6BAF23F7A0EDFC0EBA62D4074A6A541FD291AA5EEC296CB4E06F26B381097AC",
+      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.43.5.pkg",
+      "checksum": "8ED49F83B64B8DE794AAC3BF4D4C6220CE5942F6AB658348AC8E901A50F27730",
       "algorithm": "sha256"
     },
     {
-      "id": "http/dl.k8s.io/v1.37.3/bin/darwin/arm64/kubectl",
-      "checksum": "7AC1234E7731E902E5AB2153E2ED29BBE7ABDDD7B0BE5FFD94AFB7DF47DA8F27",
+      "id": "http/dl.k8s.io/v1.37.4/bin/darwin/arm64/kubectl",
+      "checksum": "8D1FA50CC2F7D4BCE004A0FD91C3E4D25CB4F8AF4BA72C0CA2F6087C594B4E70",
       "algorithm": "sha256"
     },
     {
@@ -261,8 +261,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/golang.org/dl/go1.27.4.darwin-arm64.tar.gz",
-      "checksum": "91A44A2B8A716600AD94A4F143E156116620DB8828086A6E3602291BE9BD0BB4",
+      "id": "http/golang.org/dl/go1.27.5.darwin-arm64.tar.gz",
+      "checksum": "FC3E42AD253316CA380B8C79650E5949A2070035240BCBA14020400EEF19D2B0",
       "algorithm": "sha256"
     },
     {
@@ -281,8 +281,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.598.0/registry.yaml",
-      "checksum": "DBFBBABF36411DE0EA5749501E620D674B8EE2A965A982DF2C551D2D948B526F",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.599.0/registry.yaml",
+      "checksum": "60B03E1C70778C1DA33C48F4E2BC73FC8B23AC3BC8CCF33FD2F6EF1411B202DB",
       "algorithm": "sha256"
     }
   ]
