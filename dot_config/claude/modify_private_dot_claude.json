@@ -1,14 +1,19 @@
 #!/bin/bash
-# Declares the user-scope chrome-devtools MCP server and passes the rest of
-# Claude Code's runtime state through. jq reads the file as raw text: when the
-# declared entry already matches, it prints that text byte for byte, so the
-# formatting Claude Code chose never shows up as a diff. Otherwise it prints
-# the parsed file with the entry set; jq keeps the key order, and -j omits the
-# trailing newline. Claude Code then rewrites the file in its own format.
-# Its URL guard is the PreToolUse hook in settings.base.pkl.
+# Declares the user-scope chrome-devtools MCP server and the workspace trust of
+# the agent state folder, and passes the rest of Claude Code's runtime state
+# through. Trust set on a folder outside any repository covers the folders
+# below it, so one entry spares each agent folder its trust dialog. jq reads
+# the file as raw text: when the declared entries already match, it prints that
+# text byte for byte, so the formatting Claude Code chose never shows up as a
+# diff. Otherwise it prints the parsed file with the entries set; jq keeps the
+# key order, and -j omits the trailing newline. Claude Code then rewrites the
+# file in its own format.
+# The MCP server's URL guard is the PreToolUse hook in settings.base.pkl.
 set -euo pipefail
 
-jq -Rjs '
+agents_dir="${XDG_STATE_HOME:-$HOME/.local/state}/karo/agents"
+
+jq -Rjs --arg agents_dir "$agents_dir" '
   {
     type: "stdio",
     command: "npx",
@@ -25,7 +30,10 @@ jq -Rjs '
     env: {CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS: "1"}
   } as $server
   | (try fromjson catch {}) as $live
-  | if $live.mcpServers["chrome-devtools"] == $server then .
-    else $live | .mcpServers["chrome-devtools"] = $server
+  | if $live.mcpServers["chrome-devtools"] == $server
+       and $live.projects[$agents_dir].hasTrustDialogAccepted == true then .
+    else $live
+      | .mcpServers["chrome-devtools"] = $server
+      | .projects[$agents_dir].hasTrustDialogAccepted = true
     end
 '

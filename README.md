@@ -84,8 +84,11 @@ mode `0600`.
 
 Claude Code's `~/.config/claude/.claude.json` is partially managed the same
 way by `dot_config/claude/modify_private_dot_claude.json`, which declares only
-the user-scope `chrome-devtools` MCP server and passes the rest of that runtime
-state file through with `jq`. The server's URL guard is described in
+the user-scope `chrome-devtools` MCP server and the workspace trust
+(`hasTrustDialogAccepted`) of `$XDG_STATE_HOME/karo/agents` (`~/.local/state`
+when unset), and passes the rest of that runtime state file through with `jq`.
+Claude Code extends that trust to the folders below it. The server's URL guard
+is described in
 `dot_local/share/agents/scripts/chrome-devtools-url-guard/README.md`.
 
 Secret environment variables live in 1Password, not in this repository.
