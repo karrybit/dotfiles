@@ -318,7 +318,7 @@ last one. Chezmoi keeps three of its files:
 
 | File | Content |
 |------|---------|
-| `~/.config/terminal-browser/settings.json` | Update checks and usage and crash telemetry off. Written only when missing (`create_`), so `terminal-browser config set` changes stay |
+| `~/.config/terminal-browser/settings.json` | Update checks and usage and crash telemetry off, and `render.presenter` `full`: v0.19.0's differential drawing leaves stale cells in a Herdr pane after scrolling and selecting. Written only when missing (`create_`), so `terminal-browser config set` changes stay |
 | `~/.local/state/terminal-browser/skills-choice` | `no`: no agent skill links |
 | `~/.local/state/terminal-browser/setup-version` | `<version> <install root>`, rendered from the installed cask's folder under `/opt/homebrew/Caskroom/terminal-browser/`, and not written until the cask is installed. While it matches the running install, terminal-browser skips its first-run setup, which links agent skills and edits editor settings |
 

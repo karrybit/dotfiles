@@ -1,5 +1,6 @@
 {
   "updates.check": "off",
   "telemetry.usage": "off",
-  "telemetry.crashReports": "off"
+  "telemetry.crashReports": "off",
+  "render.presenter": "full"
 }
