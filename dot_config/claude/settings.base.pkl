@@ -163,9 +163,6 @@ settings: Dynamic = new Dynamic {
     ["pstack@cursor-plugins"] = true
     ["visual-explainer@visual-explainer-marketplace"] = true
     ["kstack@karrybit"] = true
-    when (profile == "work") {
-      ["datadog@claude-plugins-official"] = true
-    }
   }
   extraKnownMarketplaces {
     ["yomiyasu"] {
