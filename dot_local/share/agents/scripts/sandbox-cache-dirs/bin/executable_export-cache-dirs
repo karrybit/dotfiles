@@ -17,5 +17,6 @@ if [ -n "${TMPDIR:-}" ]; then
   export GOMODCACHE="$TMPDIR/go-mod"
   export GOCACHE="$TMPDIR/go-build"
   export CARGO_HOME="$TMPDIR/cargo"
+  export GOLANGCI_LINT_CACHE="$TMPDIR/golangci-lint"
 fi
 EOF
