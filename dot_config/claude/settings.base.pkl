@@ -82,17 +82,11 @@ settings: Dynamic = new Dynamic {
       // not grant, and Claude Code's own config paths are protected separately.
       allowWrite {
         "~/.local/share/chezmoi"
-        // Go toolchain caches/config (exported in zshenv.d/20_tool_go.zsh).
-        // `go build` / `go mod download` / `go env -w` write here directly.
-        "~/.cache/go/mod"
-        "~/.cache/go-build"
-        "~/.config/go/env"
-        // gopls's own persistent cache (internal/filecache), separate from
-        // GOCACHE/GOMODCACHE above. gopls checks GOPLSCACHE first and only
-        // falls back to os.UserCacheDir() (~/Library/Caches on macOS,
-        // ignoring XDG_CACHE_HOME) when it's unset; GOPLSCACHE is exported
-        // here to match, in zshenv.d/20_tool_go.zsh.
-        "~/.cache/gopls"
+        // The home Go caches and config (~/.cache/go/mod, ~/.cache/go-build,
+        // ~/.config/go/env, ~/.cache/gopls) stay out: go and gopls outside
+        // the sandbox trust them without re-verifying, and GOFLAGS in the go
+        // env file can make the go outside run any command. The SessionStart
+        // hook gives sandboxed go caches of its own instead.
         // aqua's usage-tracking metadata (per-repo aqua.yaml runs write here).
         // Default per aqua docs: $XDG_DATA_HOME/aquaproj-aqua/metadata.
         // Deliberately excludes the sibling bin/ and pkgs/ dirs, which hold
