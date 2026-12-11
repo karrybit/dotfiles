@@ -16,5 +16,6 @@ cat >>"$CLAUDE_ENV_FILE" <<'EOF'
 if [ -n "${TMPDIR:-}" ]; then
   export GOMODCACHE="$TMPDIR/go-mod"
   export GOCACHE="$TMPDIR/go-build"
+  export CARGO_HOME="$TMPDIR/cargo"
 fi
 EOF

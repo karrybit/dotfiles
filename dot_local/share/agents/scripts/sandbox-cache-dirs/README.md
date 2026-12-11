@@ -9,6 +9,7 @@ Claude Code の sandbox の中のコマンドが使う道具の cache を、sand
 | --- | --- | --- |
 | Go | `GOMODCACHE` | `$TMPDIR/go-mod` |
 | Go | `GOCACHE` | `$TMPDIR/go-build` |
+| cargo | `CARGO_HOME` | `$TMPDIR/cargo` |
 
 ## 設計判断
 
@@ -24,6 +25,14 @@ Claude Code の sandbox の中のコマンドが使う道具の cache を、sand
   （macOS では `/var/folders/...`）を見るので、外の cache とも sandbox の cache とも
   別の場所になる。`$TMPDIR` が無いコマンドでは何も `export` せず、道具の既定の場所を
   使う。`/tmp` の決まった名前に落とすと、ほかのユーザーが先に作れる場所になる。
+- **cargo は `CARGO_HOME` ごと向ける。** registry と git の cache だけを動かす変数や
+  設定は無く、cache は `CARGO_HOME` の下の `registry/` と `git/` にある
+  （<https://doc.rust-lang.org/cargo/guide/cargo-home.html>）。`CARGO_HOME` にはほかに
+  `bin/`、`config.toml`、`credentials.toml` がある。向けた先は空なので、sandbox の
+  中の cargo はホームの `config.toml` と認証情報を読まず、`cargo install` の出力も
+  `$TMPDIR/cargo/bin` に入る。`PATH` は変えないので、`cargo` と `rustup` の実体は
+  ホームの `bin/` のままである。toolchain は `RUSTUP_HOME` にあり、`CARGO_HOME` とは
+  独立しているので、`RUSTUP_HOME` は変えない。
 - **1 つの hook に道具ごとの行を並べる。** 道具を足すときは heredoc に行を足す。
 - 依存: なし（bash だけ）。
 
@@ -46,8 +55,9 @@ macOS の `/usr/libexec/tmp_cleaner` は毎日、`/tmp` の下で atime・mtime�
 env_file=$(mktemp)
 CLAUDE_ENV_FILE="$env_file" ~/.local/share/agents/scripts/sandbox-cache-dirs/bin/export-cache-dirs
 cat "$env_file"
-bash -c ". '$env_file'; go env GOMODCACHE GOCACHE"
+bash -c ". '$env_file'; go env GOMODCACHE GOCACHE; printenv CARGO_HOME"
 ```
 
-`cat` は `$TMPDIR` を展開しないままの `export` の行を出し、`go env` は `$TMPDIR` を
-展開した場所を出す。`TMPDIR` を空にして読み込むと、`go env` は既定の場所を出す。`CLAUDE_ENV_FILE` を渡さないと、何も書かずに `exit 0` で終わる。
+`cat` は `$TMPDIR` を展開しないままの `export` の行を出し、`go env` と `CARGO_HOME` は
+`$TMPDIR` を展開した場所を出す。`TMPDIR` を空にして読み込むと、`go env` は既定の場所を出し、
+`CARGO_HOME` は変わらない。`CLAUDE_ENV_FILE` を渡さないと、何も書かずに `exit 0` で終わる。
