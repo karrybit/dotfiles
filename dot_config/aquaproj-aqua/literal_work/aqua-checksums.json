@@ -6,8 +6,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DataDog/pup/v3.0.4/pup_3.0.4_Darwin_arm64.tar.gz",
-      "checksum": "C8598CCD028611CCF0BE5AEF652479A2EB47D5CCFDD9ED929B49FD983A599D99",
+      "id": "github_release/github.com/DataDog/pup/v3.2.0/pup_3.2.0_Darwin_arm64.tar.gz",
+      "checksum": "E0EC3CD3EA31D51D2E2F0124FE6E4D20FC311B5E2B50C42A58AD96AC4A4681F4",
       "algorithm": "sha256"
     },
     {
@@ -41,8 +41,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/astral-sh/uv/0.13.13/uv-aarch64-apple-darwin.tar.gz",
-      "checksum": "9E859AB62A9AD9A37AD8F33BB6982FD1529F1D6CD166355B77EB30FEC703A5E5",
+      "id": "github_release/github.com/astral-sh/uv/0.13.14/uv-aarch64-apple-darwin.tar.gz",
+      "checksum": "698DAAB0890891DB80485B6F400C1952B322C651F0A2A0213CE933DA91E6A368",
       "algorithm": "sha256"
     },
     {
@@ -81,8 +81,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/gastownhall/beads/v1.3.4/beads_1.3.4_darwin_arm64.tar.gz",
-      "checksum": "B08A9C15BFF80C42235F32946F94A6566A7D90944FE8AFE45F3FD2F350596CDB",
+      "id": "github_release/github.com/gastownhall/beads/v1.4.0/beads_1.4.0_darwin_arm64.tar.gz",
+      "checksum": "2BB68C65BA44767C92C8958AD75FAAB36B0586DA00825430C7FB0AF252720039",
       "algorithm": "sha256"
     },
     {
@@ -101,8 +101,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/gradle/gradle-distributions/v9.9.3/gradle-9.9.3-bin.zip",
-      "checksum": "4F2135B741F272ACC88C168A52202A0A63FCEEE0CD61EE753DA79694CD2B1E4B",
+      "id": "github_release/github.com/gradle/gradle-distributions/v9.9.4/gradle-9.9.4-bin.zip",
+      "checksum": "B2E9488498A2495D12F499D55C9A16FC48B1961EF051D384E13276E333DE9F9B",
       "algorithm": "sha256"
     },
     {
@@ -166,8 +166,8 @@
       "algorithm": "sha512"
     },
     {
-      "id": "github_release/github.com/neovim/neovim/v0.12.7/nvim-macos-arm64.tar.gz",
-      "checksum": "465D836C7A5BF950F026C4F2DEBC4764F5699A26E56F431DA098BCBBFEAB2C70",
+      "id": "github_release/github.com/neovim/neovim/v0.13.0/nvim-macos-arm64.tar.gz",
+      "checksum": "E7370C530D093F0E3091FB49A0251F541BFA2DCADC09F39ACC78521E0F011C47",
       "algorithm": "sha256"
     },
     {
@@ -246,8 +246,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.43.5.pkg",
-      "checksum": "8ED49F83B64B8DE794AAC3BF4D4C6220CE5942F6AB658348AC8E901A50F27730",
+      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.43.7.pkg",
+      "checksum": "1B127928D0AB5383FBEBA6AF3CE03ADB67B43D8A8D068C4873EFBE9C627A8958",
       "algorithm": "sha256"
     },
     {
@@ -266,8 +266,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-arm64.tar.gz",
-      "checksum": "1C65AAA7D4F1A86E3448F09C536EA45F6E23E2EF472390EEE080E9A8DEB9A1FE",
+      "id": "http/nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz",
+      "checksum": "6DE622DE10AD1BD66A25D6D5D9CEF09AAFC9B9985A79E83DFA0D52F0C93BE406",
       "algorithm": "sha256"
     },
     {
@@ -281,8 +281,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.599.0/registry.yaml",
-      "checksum": "60B03E1C70778C1DA33C48F4E2BC73FC8B23AC3BC8CCF33FD2F6EF1411B202DB",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.600.0/registry.yaml",
+      "checksum": "83BCB4B36F58A491C294B69337B3E6B52F9BF540E689BE3366B0B10CBA8D1B2C",
       "algorithm": "sha256"
     }
   ]
