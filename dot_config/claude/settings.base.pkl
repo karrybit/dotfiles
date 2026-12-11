@@ -235,6 +235,15 @@ settings: Dynamic = new Dynamic {
           }
         }
       }
+      new Dynamic {
+        matcher = "*"
+        hooks = new Listing {
+          new Dynamic {
+            type = "command"
+            command = "\"$HOME\"/.local/share/agents/scripts/sandbox-cache-dirs/bin/export-cache-dirs"
+          }
+        }
+      }
     }
     ["PreToolUse"] = new Listing {
       new Dynamic {

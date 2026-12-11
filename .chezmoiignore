@@ -23,6 +23,8 @@ docs
 !.local/share/agents/scripts/instruction-lint/**
 !.local/share/agents/scripts/chrome-devtools-url-guard
 !.local/share/agents/scripts/chrome-devtools-url-guard/**
+!.local/share/agents/scripts/sandbox-cache-dirs
+!.local/share/agents/scripts/sandbox-cache-dirs/**
 .config/herdr/*
 !.config/herdr/config.toml
 .config/claude/hooks/*

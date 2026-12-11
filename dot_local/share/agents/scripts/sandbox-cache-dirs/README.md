@@ -1,0 +1,53 @@
+# sandbox-cache-dirs
+
+Claude Code の sandbox の中のコマンドが使う道具の cache を、sandbox 専用の場所に向ける。
+`bin/export-cache-dirs` は SessionStart hook として動き、`CLAUDE_ENV_FILE` に `export`
+の行を足す。Claude Code は Bash のコマンドごとにそのファイルを評価してからコマンドを
+走らせる。
+
+| 道具 | 変数 | sandbox の中の場所 |
+| --- | --- | --- |
+| Go | `GOMODCACHE` | `$TMPDIR/go-mod` |
+| Go | `GOCACHE` | `$TMPDIR/go-build` |
+
+## 設計判断
+
+- **sandbox の外と cache を共有しない。** go は module cache のファイルを使うたびに
+  再ハッシュせず、ダウンロードのときに記録したハッシュだけを `go.sum` と照合する
+  （<https://go.dev/ref/mod> の「Authenticating modules」）。sandbox の中から書ける
+  cache を外の go が読むと、sandbox の中のプロセスが外で build され実行されるものを
+  変えられる。そこで、ホームの Go の cache（`~/.cache/go/mod`、`~/.cache/go-build`）を
+  sandbox の `allowWrite` に入れず、sandbox の中は別の cache を使う。
+- **置き場所は `$TMPDIR`。** Claude Code の sandbox の `$TMPDIR` はユーザーごとに 1 つ
+  なので、worktree とセッションを越えて同じ cache になり、`allowWrite` も要らない。
+  行の `$TMPDIR` は展開せずに書く。sandbox の外で動くコマンドは shell の `$TMPDIR`
+  （macOS では `/var/folders/...`）を見るので、外の cache とも sandbox の cache とも
+  別の場所になる。`$TMPDIR` が無いコマンドでは何も `export` せず、道具の既定の場所を
+  使う。`/tmp` の決まった名前に落とすと、ほかのユーザーが先に作れる場所になる。
+- **1 つの hook に道具ごとの行を並べる。** 道具を足すときは heredoc に行を足す。
+- 依存: なし（bash だけ）。
+
+## 既知の限界
+
+macOS の `/usr/libexec/tmp_cleaner` は毎日、`/tmp` の下で atime・mtime・ctime の
+すべてが 3 日より古いファイルを 1 つずつ消す。
+
+- `GOCACHE` は go が使うたびに mtime を更新し、出力の無い entry を cache の miss と
+  して扱うので、消えても作り直すだけである。
+- `GOMODCACHE` では、build に入らない package のファイルが 3 日で消える。go は
+  module のディレクトリと `.partial`・`.ziphash` の有無だけで展開済みと判断するので、
+  欠けたファイルに気づかない。あとでその package を import すると、build がファイルの
+  不足で失敗する。`go mod verify` で欠けた module が分かり、`go clean -modcache` で
+  直る。
+
+## 動作確認
+
+```sh
+env_file=$(mktemp)
+CLAUDE_ENV_FILE="$env_file" ~/.local/share/agents/scripts/sandbox-cache-dirs/bin/export-cache-dirs
+cat "$env_file"
+bash -c ". '$env_file'; go env GOMODCACHE GOCACHE"
+```
+
+`cat` は `$TMPDIR` を展開しないままの `export` の行を出し、`go env` は `$TMPDIR` を
+展開した場所を出す。`TMPDIR` を空にして読み込むと、`go env` は既定の場所を出す。`CLAUDE_ENV_FILE` を渡さないと、何も書かずに `exit 0` で終わる。

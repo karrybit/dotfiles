@@ -1,0 +1,20 @@
+#!/bin/bash
+# Claude Code SessionStart hook.
+# Points tool caches at the per-user sandbox temp directory, so sandboxed
+# commands share caches with each other but never with the tools outside the
+# sandbox, which build and run what those caches hold without re-verifying it.
+#
+# $TMPDIR stays unexpanded: each Bash command evaluates CLAUDE_ENV_FILE itself,
+# so a sandboxed command gets the sandbox's $TMPDIR and an unsandboxed one gets
+# the shell's, and the two never meet. Without a $TMPDIR the tools keep their
+# defaults: a fixed /tmp path would be one another user could create first.
+set -u
+
+[ -n "${CLAUDE_ENV_FILE:-}" ] || exit 0
+
+cat >>"$CLAUDE_ENV_FILE" <<'EOF'
+if [ -n "${TMPDIR:-}" ]; then
+  export GOMODCACHE="$TMPDIR/go-mod"
+  export GOCACHE="$TMPDIR/go-build"
+fi
+EOF
