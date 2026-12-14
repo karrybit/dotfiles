@@ -6,8 +6,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DataDog/pup/v3.2.0/pup_3.2.0_Darwin_arm64.tar.gz",
-      "checksum": "E0EC3CD3EA31D51D2E2F0124FE6E4D20FC311B5E2B50C42A58AD96AC4A4681F4",
+      "id": "github_release/github.com/DataDog/pup/v3.2.2/pup_3.2.2_Darwin_arm64.tar.gz",
+      "checksum": "35410FBE9243587F629203F760D62FD4CD03B765BC2B845F7C05323BCCE54782",
       "algorithm": "sha256"
     },
     {
@@ -41,8 +41,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/astral-sh/uv/0.13.14/uv-aarch64-apple-darwin.tar.gz",
-      "checksum": "698DAAB0890891DB80485B6F400C1952B322C651F0A2A0213CE933DA91E6A368",
+      "id": "github_release/github.com/astral-sh/uv/0.13.15/uv-aarch64-apple-darwin.tar.gz",
+      "checksum": "FD5DE59C5E2BB987EE79ECFC4176973A0AD0BEFA8A8833E2DBF09A17678A6C21",
       "algorithm": "sha256"
     },
     {
@@ -116,8 +116,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.67.0/lazygit_0.67.0_darwin_arm64.tar.gz",
-      "checksum": "AA022063125F758BA32ACDE9F983D86CF61ED29251BC591E15C663FF9DB97F08",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.68.0/lazygit_0.68.0_darwin_arm64.tar.gz",
+      "checksum": "FE9FEC74347DD42EB82D89C85AD0CFC8182B127D64AB1ABC10168AE5C810862E",
       "algorithm": "sha256"
     },
     {
@@ -161,8 +161,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mikefarah/yq/v4.54.3/yq_darwin_arm64",
-      "checksum": "03ED7026BA8BE7B8D534ED029A950115E7FB2838BD84555E012004751FD073C6240B2F020D2F6A70ED394E76550A55B66427A4FE82B481E1560C53E8E220CFDF",
+      "id": "github_release/github.com/mikefarah/yq/v4.55.1/yq_darwin_arm64",
+      "checksum": "3B4FC1D43EC51E1A81CB941824C1CAE991A73517D188D2548C71DE6FFF45897098990200AE098F08C0536BB2242118161F00D6D24D1EFF2CBDAE969963253A8E",
       "algorithm": "sha512"
     },
     {
@@ -191,8 +191,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/rvben/rumdl/v0.4.1/rumdl-v0.4.1-aarch64-apple-darwin.tar.gz",
-      "checksum": "FDE2DC181670BF091D2F197317AA8414C423FDBC93427C3ADD91466413472E5F",
+      "id": "github_release/github.com/rvben/rumdl/v0.4.2/rumdl-v0.4.2-aarch64-apple-darwin.tar.gz",
+      "checksum": "955132F6A20E44FCFB1BAC4B1AE53996E463B00679EE27FB752F4F70C70531B6",
       "algorithm": "sha256"
     },
     {
@@ -276,13 +276,13 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/storage.googleapis.com/skaffold/releases/v2.25.0/skaffold-darwin-arm64",
-      "checksum": "9ADDA767C94806827BCB22F2F7A9077BBDE6B481331E891F9A7191E2F225DD27",
+      "id": "http/storage.googleapis.com/skaffold/releases/v2.26.0/skaffold-darwin-arm64",
+      "checksum": "B366ECEEEE29646C92949A5609461360CCE25B6C1EC99E0A2100D38E2E4FB743",
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.600.0/registry.yaml",
-      "checksum": "83BCB4B36F58A491C294B69337B3E6B52F9BF540E689BE3366B0B10CBA8D1B2C",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.604.0/registry.yaml",
+      "checksum": "C627DCBA0439B88E67B31945638DB3CEEC5A5B4F8B9E9BE636DCC9F72824593F",
       "algorithm": "sha256"
     }
   ]
