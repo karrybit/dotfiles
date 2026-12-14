@@ -166,9 +166,8 @@ Reference files named below live in `~/.local/share/agents/docs/`.
   run arbitrary scripts, or exfiltrate secrets, force-push above all.
 - Before `git push`, creating a branch, deleting branches or worktrees, or
   sending GitHub API requests, read `git-and-github.md`.
-- When `git status` or `git diff` reports a `.env*` file deleted, when an
-  environment variable does not match what the dotfiles export, or when another
-  sandbox or environment failure needs diagnosis, read
+- When an environment variable does not match what the dotfiles export, or
+  when a sandbox or environment failure needs diagnosis, read
   `sandbox-and-environment-gotchas.md`.
 - Make a durable change to a chezmoi-managed file in the source repository, not
   the live target: `chezmoi update`, edit the source, commit and push, then

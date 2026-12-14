@@ -7,8 +7,8 @@ tracking-setup defaults change, or when the shell startup files change which
 variables they export.
 
 Each section below explains one rule: in `git-and-github.md` beside this file,
-or, for the `.env*` and environment-variable sections, the rule stated at the
-top of the section. The user `CLAUDE.md` says when to read this file. The rule
+or, for the environment-variable section, the rule stated at the top of the
+section. The user `CLAUDE.md` says when to read this file. The rule
 is the operating constraint; the rest is the diagnosis to read when a command
 actually fails in one of these ways.
 
@@ -98,22 +98,6 @@ index and working tree already hold the new ref's content.
 Running `git branch --no-track <new> <remote-ref>`, then `git checkout <new>` as
 a separate call, reaches the same end state without triggering the
 tracking-setup write.
-
-## `.env*` Files Reported As Deleted
-
-Rule: treat an apparent `.env*` deletion in `git status`/`git diff` as a
-sandbox read-deny artifact, not a real deletion; confirm with
-`git show HEAD:<path>`, and leave the file unrestored, unstaged, and
-uncommitted. The `env-deny-hint` hook adds the same reminder to Bash commands
-that touch `.env` paths.
-
-`.env.example` and similar template files fall under the sandbox's filesystem
-read-deny for `.env*` paths. When that applies, `git status` and `git diff`
-report the file as deleted even though it still exists on disk and in git
-history. This is a false positive produced by the read block, not an actual
-deletion, so restoring the file, staging the deletion, or committing in response
-all corrupt the tree further. `git show HEAD:<path>` reads the committed content
-and confirms the real state.
 
 ## Environment Variables That Do Not Match The Dotfiles
 

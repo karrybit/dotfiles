@@ -15,8 +15,6 @@ docs
 !.local/share/agents/scripts/pii-publish-guard/**
 !.local/share/agents/scripts/pdf-cite
 !.local/share/agents/scripts/pdf-cite/**
-!.local/share/agents/scripts/env-deny-hint
-!.local/share/agents/scripts/env-deny-hint/**
 !.local/share/agents/scripts/aqua-policy-allow
 !.local/share/agents/scripts/aqua-policy-allow/**
 !.local/share/agents/scripts/instruction-lint
