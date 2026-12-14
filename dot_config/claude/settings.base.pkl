@@ -51,8 +51,6 @@ settings: Dynamic = new Dynamic {
       "Bash(ghq rm *)"
     }
     deny {
-      "Read(./.env)"
-      "Read(./.env.*)"
       "Read(./secrets/**)"
       "Read(./config/credentials.json)"
       "Read(~/.ssh/**)"
@@ -268,15 +266,6 @@ settings: Dynamic = new Dynamic {
           new Dynamic {
             type = "command"
             command = "git rev-parse --git-dir >/dev/null 2>&1 || exit 0; git diff --check"
-          }
-        }
-      }
-      new Dynamic {
-        matcher = "Bash"
-        hooks = new Listing {
-          new Dynamic {
-            type = "command"
-            command = "\"$HOME\"/.local/share/agents/scripts/env-deny-hint/bin/remind-env-deny"
           }
         }
       }
