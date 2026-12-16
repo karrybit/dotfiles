@@ -286,13 +286,22 @@ Every deletion is appended with its SHA to
 
 ### Datadog (`work`)
 
-Claude Code reaches Datadog through the claude.ai Datadog connector that the
-organization's administrator has enabled. The dotfiles install no Datadog
-Claude Code plugin; connect and authenticate the connector from Claude Code's
-`/mcp` menu.
+The `work` profile enables the `datadog@claude-plugins-official` Claude Code
+plugin for the AP1 site and installs the Pup CLI (`DataDog/pup`) through aqua.
+The plugin's MCP server is for reading Datadog; changes go through Pup. The
+claude.ai Datadog connector reaches US1 only, so it does not serve AP1.
 
-The `work` profile also installs the Pup CLI (`DataDog/pup`) through aqua.
-
+- `DD_MCP_DOMAIN=mcp.ap1.datadoghq.com` (the `env` of `settings.base.pkl`)
+  points the plugin's MCP server at AP1. The plugin lets this variable override
+  the domain `/ddsetup` saves, so `/ddsetup` is not needed, and a plugin update
+  cannot reset the domain.
+- Authenticate the MCP server once per machine: run `/mcp`, select
+  `plugin:datadog:mcp`, and authenticate. Choose Read-only on the consent page.
+  What the server can write is enforced on the Datadog side: the user's role
+  (`mcp_write`), the organization's MCP Write Access setting, and the OAuth
+  application's scopes.
+- An agent or script that calls Pup passes `--read-only`, because Pup in agent
+  mode auto-approves its confirmation prompts.
 - `PUP_READ_ONLY=true` (`zshenv.d/20_tool_pup.zsh`) makes Pup refuse write
   commands. It guards the Pup side only and does not limit what a token can do.
 - Authenticate once per machine with `pup auth login --read-only`. The consent
