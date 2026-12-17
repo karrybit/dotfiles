@@ -42,8 +42,6 @@ brew "trunk"
 brew "wasm-bindgen"
 # Internet file retriever
 brew "wget"
-# Graph-aware task management TUI for beads projects
-brew "dicklesworthstone/tap/bv", trusted: true
 # Cross-agent session search - index and search AI coding agent conversations
 brew "dicklesworthstone/tap/cass", trusted: true
 # Launcher that sets up and opens the karo Claude Code session in Herdr
