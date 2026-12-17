@@ -1,11 +1,11 @@
 {
   "private": true,
   "dependencies": {
-    "@highlightjs/cdn-assets": "11.12.0",
+    "@highlightjs/cdn-assets": "11.13.0",
     "@mermaid-js/mermaid-cli": "12.2.0",
     "@panzoom/panzoom": "4.6.2",
     "ccusage": "20.1.3",
-    "likec4": "1.61.1",
+    "likec4": "1.62.0",
     "puppeteer": "25.19.0"
   }
 }
