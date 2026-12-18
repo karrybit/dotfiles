@@ -78,6 +78,10 @@ Reference files named below live in `~/.local/share/agents/docs/`.
   rationale and historical context worth keeping in the commit message, PR
   description, or a decision log, tied to the decision to commit now, not to
   the artifact's ongoing self-description.
+- Derive tests, your own and those a delegation asks for, from a plan of what
+  they guarantee, decided first, not from each change or fix: edit them as if
+  the change were the original design, and show what the plan leaves out with
+  a local run's output.
 - Limit a code comment to the reason the code cannot show, why it is not
   written another way; keep explanations, locations, procedures, and
   references out of comments.
