@@ -8,9 +8,24 @@
 # so a sandboxed command gets the sandbox's $TMPDIR and an unsandboxed one gets
 # the shell's, and the two never meet. Without a $TMPDIR the tools keep their
 # defaults: a fixed /tmp path would be one another user could create first.
+#
+# A project whose shared settings register a SessionStart hook sets up its
+# sessions' environment itself, and its lines are evaluated after these, so a
+# value exported here would look like the developer's own choice and could win
+# over the project's. There only the shell's locations a command cannot write
+# are dropped, since a project that keeps an existing value would fail on them.
 set -u
 
 [ -n "${CLAUDE_ENV_FILE:-}" ] || exit 0
+
+if jq -e '.hooks.SessionStart' "${CLAUDE_PROJECT_DIR:-$PWD}/.claude/settings.json" >/dev/null 2>&1; then
+  cat >>"$CLAUDE_ENV_FILE" <<'EOF'
+[ -z "${GOMODCACHE:-}" ] || [ -w "$GOMODCACHE" ] || unset GOMODCACHE
+[ -z "${GOCACHE:-}" ] || [ -w "$GOCACHE" ] || unset GOCACHE
+[ -z "${CARGO_HOME:-}" ] || [ -w "$CARGO_HOME" ] || unset CARGO_HOME
+EOF
+  exit 0
+fi
 
 cat >>"$CLAUDE_ENV_FILE" <<'EOF'
 if [ -n "${TMPDIR:-}" ]; then
