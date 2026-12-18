@@ -17,6 +17,7 @@ settings: Dynamic = new Dynamic {
     ["ANTHROPIC_DEFAULT_HAIKU_MODEL"] = "claude-haiku-4-5"
     ["CLAUDE_CODE_SUBAGENT_MODEL"] = "claude-sonnet-5-5"
     ["CLAUDE_CODE_ENABLE_AUTO_MODE"] = "1"
+    ["DISABLE_TELEMETRY"] = "1"
     // The Datadog plugin resets its own copy of the domain to an unset
     // placeholder on every update; this variable takes precedence over it.
     when (profile == "work") {
