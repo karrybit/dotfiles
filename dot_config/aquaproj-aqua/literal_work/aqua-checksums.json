@@ -6,8 +6,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DataDog/pup/v3.2.6/pup_3.2.6_Darwin_arm64.tar.gz",
-      "checksum": "7F515A5DC27F98CB45ACA65767779DAF0EE95159B1A283EDCBD29C8960C2F42C",
+      "id": "github_release/github.com/DataDog/pup/v3.2.8/pup_3.2.8_Darwin_arm64.tar.gz",
+      "checksum": "C0DF40B4BD34B12DCB22DAFF4E2631596E2C7AC4BC42A9D6ACA4DFA71C2BE100",
       "algorithm": "sha256"
     },
     {
@@ -16,8 +16,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/Kitware/CMake/v4.5.1/cmake-4.5.1-macos-universal.tar.gz",
-      "checksum": "E1FB288543E4EB2A410E385ECEBC64323BDA51F0205782F2B094CCD5D572CA2D",
+      "id": "github_release/github.com/Kitware/CMake/v4.5.2/cmake-4.5.2-macos-universal.tar.gz",
+      "checksum": "55D0CC30AB949DFA074A84CCE5B90B45554ED035E032CD6470BC8DAE09E86778",
       "algorithm": "sha256"
     },
     {
@@ -31,8 +31,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/apple/pkl/0.33.1/pkl-macos-aarch64",
-      "checksum": "6F93DDF6524A5771BD4B6EBDE11010C6DFEE8E3A8906FFEBAA8F52F8A0BA16B7",
+      "id": "github_release/github.com/apple/pkl/0.33.2/pkl-macos-aarch64",
+      "checksum": "7F9856933D5008707F784F799C9CB06CD2B7C9F154B53354B1B8A43A28DCF636",
       "algorithm": "sha256"
     },
     {
@@ -41,8 +41,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/astral-sh/uv/0.13.17/uv-aarch64-apple-darwin.tar.gz",
-      "checksum": "12D7E5283A4107716389940D8B7B9EFF3E5E8152EDF3CF51B26D3A7B6736B4AB",
+      "id": "github_release/github.com/astral-sh/uv/0.14.0/uv-aarch64-apple-darwin.tar.gz",
+      "checksum": "9F29A3F22AFF771CB5695EB5E3F77E359177E6D09EA0278B0AA3928EC6B63FB1",
       "algorithm": "sha256"
     },
     {
@@ -61,8 +61,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/dandavison/delta/0.24.0/delta-0.24.0-aarch64-apple-darwin.tar.gz",
-      "checksum": "C4AC5063C095BCD7981A217464DB6A4204EBBF64A3363FB8F2D7B295E4E659AD",
+      "id": "github_release/github.com/dandavison/delta/0.25.0/delta-0.25.0-aarch64-apple-darwin.tar.gz",
+      "checksum": "A18A04A2F09B20851E56B51C7EF85AAFE47A241FDD223B9E1936F3BA3F17D35D",
       "algorithm": "sha256"
     },
     {
@@ -81,13 +81,13 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/gastownhall/beads/v1.4.0/beads_1.4.0_darwin_arm64.tar.gz",
-      "checksum": "2BB68C65BA44767C92C8958AD75FAAB36B0586DA00825430C7FB0AF252720039",
+      "id": "github_release/github.com/gastownhall/beads/v1.4.2/beads_1.4.2_darwin_arm64.tar.gz",
+      "checksum": "78456B1E8DB1F77033B36237ADCB77212C68882D57148EAE7D530AF0758E7673",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/go-delve/delve/v1.27.2/dlv_1.27.2_darwin_arm64.tar.gz",
-      "checksum": "C32FC68E11FF3820BA267AB12C96FA68E3804319F807FC5DB4FBA3B9D868DF26",
+      "id": "github_release/github.com/go-delve/delve/v1.28.0/dlv_1.28.0_darwin_arm64.tar.gz",
+      "checksum": "3C9CE93F1D0D265251A20DA0E6ECB9F5A36C62E0866D2957ED835F1E08565C6F",
       "algorithm": "sha256"
     },
     {
@@ -191,8 +191,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/rvben/rumdl/v0.4.2/rumdl-v0.4.2-aarch64-apple-darwin.tar.gz",
-      "checksum": "955132F6A20E44FCFB1BAC4B1AE53996E463B00679EE27FB752F4F70C70531B6",
+      "id": "github_release/github.com/rvben/rumdl/v0.4.3/rumdl-v0.4.3-aarch64-apple-darwin.tar.gz",
+      "checksum": "86E9F88C5790D9569B60808532C972774B19A7231435871F63A0BFEFC8890FE6",
       "algorithm": "sha256"
     },
     {
@@ -216,8 +216,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/starship/starship/v1.28.0/starship-aarch64-apple-darwin.tar.gz",
-      "checksum": "216B41285A4E07BA8029ECC3E084F7C695186C274F4AE157D8787DE25D93498E",
+      "id": "github_release/github.com/starship/starship/v1.28.1/starship-aarch64-apple-darwin.tar.gz",
+      "checksum": "96FA6D873E164A4A426BDF4189858C6B8CCF7D29375CA2F5B2E6F8082509C8E5",
       "algorithm": "sha256"
     },
     {
@@ -246,8 +246,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.44.2.pkg",
-      "checksum": "196FD50389D71E8438D1A183E67AB7A30133BFEBB1C3B74C6D494CDD8FA1B9DE",
+      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.44.6.pkg",
+      "checksum": "5D46BFDB99FA7F467D43C1D7E3D11DAFF3BB6CF012D28E5C452DF42EDF08372A",
       "algorithm": "sha256"
     },
     {
@@ -266,8 +266,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz",
-      "checksum": "6DE622DE10AD1BD66A25D6D5D9CEF09AAFC9B9985A79E83DFA0D52F0C93BE406",
+      "id": "http/nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.gz",
+      "checksum": "61736B6519ADCC3142ABA5A7CFFE0763CD750F96B58A27EA4C95F109D9FE6515",
       "algorithm": "sha256"
     },
     {
@@ -281,8 +281,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.606.0/registry.yaml",
-      "checksum": "6A9A3586DB7D9363205B983EDEB60EDAEA3643CCCC3E96BABF789CB6EF3D10F4",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.609.0/registry.yaml",
+      "checksum": "BCFE2CA3FDD5691AAE04A07F3FE2BE84A55A34332775BE7BFD45F6294975CBB2",
       "algorithm": "sha256"
     }
   ]
