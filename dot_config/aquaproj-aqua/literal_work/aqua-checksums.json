@@ -6,8 +6,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DataDog/pup/v3.2.8/pup_3.2.8_Darwin_arm64.tar.gz",
-      "checksum": "C0DF40B4BD34B12DCB22DAFF4E2631596E2C7AC4BC42A9D6ACA4DFA71C2BE100",
+      "id": "github_release/github.com/DataDog/pup/v3.3.0/pup_3.3.0_Darwin_arm64.tar.gz",
+      "checksum": "826F658B1207718F688E65A20957C11A28CB33897B1C5AC622F41083F4D2571F",
       "algorithm": "sha256"
     },
     {
@@ -191,8 +191,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/rvben/rumdl/v0.4.3/rumdl-v0.4.3-aarch64-apple-darwin.tar.gz",
-      "checksum": "86E9F88C5790D9569B60808532C972774B19A7231435871F63A0BFEFC8890FE6",
+      "id": "github_release/github.com/rvben/rumdl/v0.4.4/rumdl-v0.4.4-aarch64-apple-darwin.tar.gz",
+      "checksum": "6EE1A1063538CC8D999634D050540CE52F9DC4B166FC667D140D5703BFD0FF92",
       "algorithm": "sha256"
     },
     {
@@ -246,8 +246,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.44.6.pkg",
-      "checksum": "5D46BFDB99FA7F467D43C1D7E3D11DAFF3BB6CF012D28E5C452DF42EDF08372A",
+      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.44.8.pkg",
+      "checksum": "ACD55A7F008DEB7D7E76A8E2BB6EA59E699F6765FA4AF69A042D8DB30B9D27B0",
       "algorithm": "sha256"
     },
     {
@@ -281,8 +281,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.609.0/registry.yaml",
-      "checksum": "BCFE2CA3FDD5691AAE04A07F3FE2BE84A55A34332775BE7BFD45F6294975CBB2",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.610.0/registry.yaml",
+      "checksum": "3BC9BF3A95178037F6DE3FC935A76184B68EF3CF96FB91F49F360F44B4E1E958",
       "algorithm": "sha256"
     }
   ]
