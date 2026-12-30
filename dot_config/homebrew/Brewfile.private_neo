@@ -39,3 +39,5 @@ cask "karabiner-elements"
 cask "logi-options+"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"

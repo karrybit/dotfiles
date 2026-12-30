@@ -80,6 +80,8 @@ cask "microsoft-auto-update"
 cask "microsoft-teams"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"
 # Plugin for AWS CLI to start and end sessions that connect to managed instances
 cask "session-manager-plugin"
 # Terminal-based web browser
