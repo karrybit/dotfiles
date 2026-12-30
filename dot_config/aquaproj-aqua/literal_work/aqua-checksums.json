@@ -6,8 +6,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DataDog/pup/v3.3.0/pup_3.3.0_Darwin_arm64.tar.gz",
-      "checksum": "826F658B1207718F688E65A20957C11A28CB33897B1C5AC622F41083F4D2571F",
+      "id": "github_release/github.com/DataDog/pup/v3.4.0/pup_3.4.0_Darwin_arm64.tar.gz",
+      "checksum": "0EEE34078633279EA17D4A0918887EB1BD00AA00F1E647EEBB4FFA6AF310921D",
       "algorithm": "sha256"
     },
     {
@@ -116,8 +116,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.68.0/lazygit_0.68.0_darwin_arm64.tar.gz",
-      "checksum": "FE9FEC74347DD42EB82D89C85AD0CFC8182B127D64AB1ABC10168AE5C810862E",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.69.0/lazygit_0.69.0_darwin_arm64.tar.gz",
+      "checksum": "244401B25C72483CA2DBA9D82D0F1BCC966D8A9447416248E40FCFDA02AFD71C",
       "algorithm": "sha256"
     },
     {
@@ -126,13 +126,13 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/junegunn/fzf/v0.76.0/fzf-0.76.0-darwin_arm64.tar.gz",
-      "checksum": "F081DC20C9F255B9AD1D4258F4B0CBB62A394783047202C0782F9C1497DE1B0A",
+      "id": "github_release/github.com/junegunn/fzf/v0.77.0/fzf-0.77.0-darwin_arm64.tar.gz",
+      "checksum": "F43E590FDBA241A84B4414FCE7D81DBA0DCE74FD03A4E58CE27F9598940D9483",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/k1LoW/tbls/v1.97.0/tbls_v1.97.0_darwin_arm64.zip",
-      "checksum": "B070982D474E84421A2046F45AB67541A0A6DF209B2253A7A8F5A6B4B80AD8B9",
+      "id": "github_release/github.com/k1LoW/tbls/v1.98.0/tbls_v1.98.0_darwin_arm64.zip",
+      "checksum": "CCF86E3EDBF4394FB2D357740777D55F228D0DD18A44B109298143932AA73159",
       "algorithm": "sha256"
     },
     {
@@ -151,8 +151,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/kunobi-ninja/kache/v2.5.1/kache-aarch64-apple-darwin.tar.gz",
-      "checksum": "012C57EB31C29F6EE29D575BF70A8FD5B27DCE86A0C89447A40619B1C517A809",
+      "id": "github_release/github.com/kunobi-ninja/kache/v2.6.1/kache-aarch64-apple-darwin.tar.gz",
+      "checksum": "4C5AA2CD45593A492AC9C31DCD671285E67861DAB977B274DAEF8B392ABCA9DA",
       "algorithm": "sha256"
     },
     {
@@ -246,8 +246,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.44.8.pkg",
-      "checksum": "ACD55A7F008DEB7D7E76A8E2BB6EA59E699F6765FA4AF69A042D8DB30B9D27B0",
+      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.44.9.pkg",
+      "checksum": "7992D60074AEDDEF9F8F7E6C3A497E2C3D24FF458DFFA1FE54E031C115C2F5DC",
       "algorithm": "sha256"
     },
     {
@@ -281,8 +281,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.610.0/registry.yaml",
-      "checksum": "3BC9BF3A95178037F6DE3FC935A76184B68EF3CF96FB91F49F360F44B4E1E958",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.611.0/registry.yaml",
+      "checksum": "2E53C9F8E3B156E9EF20F8AA021CA19E7133E739F6907E919C0BE7CC3A8BDE0F",
       "algorithm": "sha256"
     }
   ]
