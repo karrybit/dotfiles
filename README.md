@@ -123,7 +123,7 @@ chezmoi init --apply karrybit/dotfiles
 - Clones this repository to `~/.local/share/chezmoi/`
 - Prompts for machine profile: enter `work` or `private_neo`
 - Runs `chezmoi apply` to deploy live files
-- Executes `run_onchange_` scripts (rustup and cargo packages except on `private_neo`, Claude settings, skills sync)
+- Executes the [run scripts](#run-scripts) (rustup and cargo packages except on `private_neo`, Claude settings, skills sync, and the Rex device policy, which asks for sudo)
 
 aqua comes from Homebrew, so the aqua and Python `run_onchange_` scripts skip
 on the first apply. Install it, then run what those scripts would have. The
@@ -353,9 +353,10 @@ including the two chezmoi-kept files above, which the next `chezmoi apply`
 writes again. It leaves `~/.config/terminal-browser` and
 `~/Library/Application Support/terminal-browser-<hash>`.
 
-### run_onchange scripts
+### run scripts
 
-These run automatically during `chezmoi apply` when their tracked content changes.
+These run automatically during `chezmoi apply`: `run_onchange_` scripts when
+their tracked content changes, `run_` scripts on every apply.
 
 | Script | Trigger | Action |
 |--------|---------|--------|
@@ -365,6 +366,8 @@ These run automatically during `chezmoi apply` when their tracked content change
 | `run_onchange_03_claude_settings.sh.tmpl` | macOS only: Claude settings pkl files changed | Regenerate `~/.config/claude/settings.json` |
 | `run_onchange_04_prune-skills.sh.tmpl` | Skills directly under `dot_config/claude/skills/` changed | Remove skills deployed directly under `~/.config/claude/skills/` whose source entry is gone (chezmoi leaves such targets in place) |
 | `run_onchange_07_uv_python.sh.tmpl` | `uv/.python-version` changed | `uv python install` for the pinned version, linking `python`/`python3` |
+| `run_09_rex-device-policy.sh.tmpl` | Every apply, on profiles whose Brewfile has `cask "rex-app"` | Write Rex's device policy, which turns off Tailscale, pairing, and TCP and anonymous listeners, to `/Library/Application Support/rex/device-policy.jsonc` as root:wheel 0644. It asks for sudo only when the file's content, owner, or mode differs |
+
 ---
 
 ## Reference

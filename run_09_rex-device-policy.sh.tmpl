@@ -1,0 +1,36 @@
+{{- $brewfile := joinPath .chezmoi.sourceDir "dot_config/homebrew" (printf "Brewfile.%s" .profile) -}}
+{{- if and (eq .chezmoi.os "darwin") (stat $brewfile) (regexMatch "(?m)^cask \"rex-app\"$" (include $brewfile)) -}}
+#!/bin/bash
+# A run_ script, not run_onchange_: it compares the live file on every apply, so
+# a deleted or edited policy comes back, and sudo is asked for only when the
+# file differs. Rex trusts the policy only from a root-owned file that nobody
+# else can write, which a user-level chezmoi target cannot produce.
+set -eu
+
+POLICY_DIR="/Library/Application Support/rex"
+POLICY="$POLICY_DIR/device-policy.jsonc"
+
+WANT=$(cat <<'EOF'
+{
+  "version": 1,
+  "allow_remote_access": false,
+  "allow_tailscale": false,
+  "allow_pairing": false,
+  "allow_anonymous": false
+}
+EOF
+)
+
+if [ "$(cat "$POLICY" 2>/dev/null)" = "$WANT" ] &&
+    [ "$(stat -f '%Su:%Sg %Lp' "$POLICY")" = "root:wheel 644" ]; then
+    exit 0
+fi
+
+TMP=$(mktemp "${TMPDIR:-/tmp}/rex-device-policy.XXXXXX")
+trap 'rm -f "$TMP"' EXIT
+printf '%s\n' "$WANT" > "$TMP"
+
+printf 'rex-device-policy: installing %s (sudo)\n' "$POLICY"
+sudo install -d -o root -g wheel -m 0755 "$POLICY_DIR"
+sudo install -o root -g wheel -m 0644 "$TMP" "$POLICY"
+{{ end -}}
